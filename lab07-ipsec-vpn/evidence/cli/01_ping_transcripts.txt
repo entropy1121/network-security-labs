@@ -1,0 +1,62 @@
+来源：用户本轮及前序聊天粘贴的 Packet Tracer CLI；以下为关键成功测试的逐字节选（省略重复提示及无关输出），非自动采集完整会话。
+
+[首次正确指定源 R3]
+R3#ping
+Target IP address: 192.168.2.1
+Repeat count [5]:
+Extended commands [n]: y
+Source address or interface: 192.168.3.1
+Sending 5, 100-byte ICMP Echos to 192.168.2.1, timeout is 2 seconds:
+Packet sent with a source address of 192.168.3.1
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 0/5/19 ms
+
+[正向稳定性复测 R3]
+R3#ping
+Target IP address: 192.168.2.1
+Repeat count [5]: 10
+Extended commands [n]: y
+Source address or interface: 192.168.3.1
+Sending 10, 100-byte ICMP Echos to 192.168.2.1, timeout is 2 seconds:
+Packet sent with a source address of 192.168.3.1
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 0/0/6 ms
+
+[反向 R2]
+R2#ping
+Target IP address: 192.168.3.1
+Repeat count [5]: 5
+Extended commands [n]: y
+Source address or interface: 192.168.2.1
+Sending 5, 100-byte ICMP Echos to 192.168.3.1, timeout is 2 seconds:
+Packet sent with a source address of 192.168.2.1
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+
+[公网 ACL 生效后 R1]
+R1#ping 200.100.24.2
+Sending 5, 100-byte ICMP Echos to 200.100.24.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+
+[公网 ACL 生效后 R3]
+R3#ping
+Target IP address: 192.168.2.1
+Repeat count [5]: 5
+Extended commands [n]: y
+Source address or interface: 192.168.3.1
+Sending 5, 100-byte ICMP Echos to 192.168.2.1, timeout is 2 seconds:
+Packet sent with a source address of 192.168.3.1
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+
+[失败与修正，节选]
+R3#ping 192.168.2.1 source 192.168.3.1
+                    ^
+% Invalid input detected at '^' marker.
+R3#ping
+Protocol [ip]: 192.168.2.1 source 192.168.3.1
+% Unknown protocol - "192.168.2.1 source 192.168.3.1", type "ping ?" for help
+Source address or interface: 192.168.2.1
+% Invalid source
+错误源地址测试出现 0/5，不属于正确选择器的 VPN 测试。使用交互式 Extended Ping 后成功。

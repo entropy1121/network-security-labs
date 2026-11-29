@@ -15,18 +15,14 @@
 | Lab 04 | 多出口网关冗余与 VRRP 故障切换 | 2026-11-22 | [查看实验](lab04-multi-exit-vrrp/README.md) |
 | Lab 05 | IPv6 邻居发现协议（NDP） | 2026-11-22 | [查看实验](lab05-ipv6-nd/README.md) |
 | Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
+| Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
 <!-- LAB_INDEX_END -->
 
-## 最新实验：Lab 06 — IPv6 无状态地址自动配置
+## 最新实验：Lab 07 — 基于路由器的 IPsec VPN
 
-使用 GNS3 + MikroTik CHR 验证 Router Solicitation（RS）、Router Advertisement（RA）、SLAAC 前缀学习和多路由器通告：
+使用 Cisco Packet Tracer 9.0.1 验证 VLAN、EIGRP、RIPv2、IKEv1 和 ESP 隧道。记录双向 SA、SPI、加解密计数与 Simulation PDU；真实 PCAP 等未覆盖项如实列明。
 
-- PC1 自动生成 `3001::/64` 地址并与 R1 通信；接收端抓包观察到 RS/RA。
-- 修改 RA 的 Hop Limit、路由器生存期、可达时间和重传计时器，并使用 PCAP 验证。
-- R3 在 `2000::/64` 链路上学习默认路由；对比 R1/R2 均为 Medium 以及 R2 改为 High 的情况。
-- 记录 Windows VMnet8 接入过程及主机未获取全局 IPv6 地址的现象；RA 安全测试保留脚本和证据边界。
-
-进入 [Lab 06 中文 README](lab06-ipv6-slaac/README.md) 查看具体配置、实测结果和文档索引。
+查看 [Lab 07 中文 README](lab07-ipsec-vpn/README.md)、[实验报告](lab07-ipsec-vpn/report/Lab07_IPsec_VPN_report_public.pdf) 和 [验收矩阵](lab07-ipsec-vpn/docs/acceptance_matrix.csv)。
 
 ## 仓库组织方式
 

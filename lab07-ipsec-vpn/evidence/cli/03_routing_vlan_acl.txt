@@ -1,0 +1,120 @@
+来源：用户粘贴 CLI 的关键原始行，省略重复输出及部分标题；各段不是连续的一次终端录制。
+
+R1#show ip interface brief
+FastEthernet0/0        200.100.14.1    YES manual up                    up
+FastEthernet0/1        192.168.13.1    YES manual up                    up
+Loopback0              192.168.1.1     YES manual up                    up
+Vlan1                  unassigned      YES unset  up                    down
+R1#show ip route
+Gateway of last resort is 200.100.14.4 to network 0.0.0.0
+C    192.168.1.0/24 is directly connected, Loopback0
+R    192.168.3.0/24 [120/1] via 192.168.13.3, 00:00:02, FastEthernet0/1
+C    192.168.13.0/24 is directly connected, FastEthernet0/1
+C    200.100.14.0/24 is directly connected, FastEthernet0/0
+D    200.100.24.0/24 [90/30720] via 200.100.14.4, 00:56:52, FastEthernet0/0
+D    200.100.100.0/24 [90/30720] via 200.100.14.4, 00:56:52, FastEthernet0/0
+S*   0.0.0.0/0 [1/0] via 200.100.14.4
+
+R2#show ip route
+Gateway of last resort is 200.100.24.4 to network 0.0.0.0
+C    192.168.2.0/24 is directly connected, Loopback0
+D    200.100.14.0/24 [90/30720] via 200.100.24.4, 00:35:42, FastEthernet0/0
+C    200.100.24.0/24 is directly connected, FastEthernet0/0
+D    200.100.100.0/24 [90/30720] via 200.100.24.4, 00:35:42, FastEthernet0/0
+S*   0.0.0.0/0 [1/0] via 200.100.24.4
+
+R3#show ip route
+Gateway of last resort is 192.168.13.1 to network 0.0.0.0
+R    192.168.1.0/24 [120/1] via 192.168.13.1, 00:00:12, FastEthernet0/0
+C    192.168.3.0/24 is directly connected, Loopback0
+C    192.168.13.0/24 is directly connected, FastEthernet0/0
+S*   0.0.0.0/0 [1/0] via 192.168.13.1
+
+R4#show ip interface brief
+FastEthernet0/0        200.100.14.4    YES manual up                    up
+FastEthernet0/1        6.1.1.1         YES unset  up                    up
+FastEthernet0/1.10     200.100.24.4    YES manual up                    up
+FastEthernet0/1.100    200.100.100.1   YES manual up                    up
+Loopback0              4.4.4.4         YES manual up                    up
+Vlan1                  unassigned      YES unset  up                    down
+R4#show ip route
+Gateway of last resort is not set
+    4.0.0.0/32 is subnetted, 1 subnets
+C       4.4.4.4 is directly connected, Loopback0
+C    6.0.0.0/8 is directly connected, FastEthernet0/1
+C    200.100.14.0/24 is directly connected, FastEthernet0/0
+C    200.100.24.0/24 is directly connected, FastEthernet0/1.10
+C    200.100.100.0/24 is directly connected, FastEthernet0/1.100
+
+[ACL生效后邻接]
+R1#show ip eigrp neighbors
+IP-EIGRP neighbors for process 100
+H   Address         Interface      Hold Uptime    SRTT   RTO   Q   Seq
+0   200.100.14.4    Fa0/0          11   01:01:21  40     1000  0   1
+R4#show ip eigrp neighbors
+IP-EIGRP neighbors for process 100
+H   Address         Interface      Hold Uptime    SRTT   RTO   Q   Seq
+0   200.100.14.1    Fa0/0          13   01:01:43  40     1000  0   5
+1   200.100.24.2    Fa             13   00:40:22  40     1000  0   5
+[R4启动日志补充]
+%DUAL-5-NBRCHANGE: IP-EIGRP 100: Neighbor 200.100.14.1 (FastEthernet0/0) is up: new adjacency
+%DUAL-5-NBRCHANGE: IP-EIGRP 100: Neighbor 200.100.24.2 (FastEthernet0/1.10) is up: new adjacency
+
+[SW创建 VLAN 前只显示 VLAN1；创建 VLAN10/100 并等待 STP 收敛后]
+SW#show vlan brief
+10   VLAN0010                         active    Fa0/2, Fa0/3
+100  VLAN0100                         active    Fa0/24
+SW#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/1       on           802.1q         trunking      1
+Port        Vlans allowed on trunk
+Fa0/1       1-1005
+Port        Vlans allowed and active in management domain
+Fa0/1       1,10,100
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/1       1,10,100
+
+[实际 ACL 配置]
+R1#configure terminal
+R1(config)#ip access-list extended outside
+R1(config-ext-nacl)#permit icmp any host 200.100.14.1
+R1(config-ext-nacl)#permit tcp any host 200.100.14.1 eq 23
+R1(config-ext-nacl)#permit eigrp host 200.100.14.4 host 200.100.14.1
+R1(config-ext-nacl)#permit eigrp host 200.100.14.4 host 224.0.0.10
+R1(config-ext-nacl)#permit udp host 200.100.24.2 host 200.100.14.1 eq 500
+R1(config-ext-nacl)#permit esp host 200.100.24.2 host 200.100.14.1
+R1(config-ext-nacl)#end
+R1#configure terminal
+R1(config)#interface FastEthernet0/0
+R1(config-if)#ip access-group outside in
+R1(config-if)#end
+
+[ACL复测后]
+R1#show access-lists
+Extended IP access list cxy_vpn
+    10 permit ip 192.168.3.0 0.0.0.255 192.168.2.0 0.0.0.255 (1 match(es))
+Extended IP access list outside
+    10 permit icmp any host 200.100.14.1 (5 match(es))
+    20 permit tcp any host 200.100.14.1 eq telnet
+    30 permit eigrp host 200.100.14.4 host 200.100.14.1
+    40 permit eigrp host 200.100.14.4 host 224.0.0.10 (11 match(es))
+    50 permit udp host 200.100.24.2 host 200.100.14.1 eq isakmp (5 match(es))
+    60 permit esp host 200.100.24.2 host 200.100.14.1 (5 match(es))
+
+[保存回显]
+R1#write memory
+Building configuration...
+[OK]
+R2#write memory
+Building configuration...
+[OK]
+R3#write memory
+Building configuration...
+[OK]
+R4#write memory
+Building configuration...
+[OK]
+SW#write memory
+Building configuration...
+[OK]
+设备保存配置不等同于 Windows PKT 文件已保存，后者需检查实际路径及修改时间。
