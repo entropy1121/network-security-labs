@@ -8,8 +8,9 @@ RouterOS 使用地址列表与 mangle 标记、独立路由表实现分流；奇
 
 R1 侧链路关闭后，奇数路由表切到 R2，但课件原始双默认回程条件下 PC3 端到端跟踪超时。补充将两个内网网段作为 OSPF passive 接口宣告后，PC3 在 R1 故障时经 R2 到达；反向故障时 PC4 经 R1 到达，恢复后两者回到各自主出口。该内网宣告是课件原配置之外的改动。两条出口链路的 PCAP 分别观察到奇数和偶数主机发往目标的 5 个 ICMP Echo 请求。
 
-本公开记录不包含学生个人信息、教师课件、设备镜像、原始 PCAP 或本地项目磁盘；原始实验材料与报告保存在本地。课件的 Cisco wildcard 语法和原条件下 R1 故障端到端恢复未通过；不要把目录存在当作全部验收通过。
+公开报告已移除学生个人信息，包含真实拓扑截图及根据原始 CLI 和 PCAP 输出整理的图；PCAP 图并非 Wireshark 图形界面截图。教师课件、设备镜像、原始 PCAP 和本地项目磁盘未公开。课件的 Cisco wildcard 语法和原条件下 R1 故障端到端恢复未通过。
 
 - [逐项验收矩阵](docs/acceptance.csv)
 - [实验结果与证据说明](docs/results.md)
+- [图文实验报告（脱敏版）](report/Lab08_policy_routing_public.docx)
 - [地址规则数学检查](scripts/check_acl.py)
