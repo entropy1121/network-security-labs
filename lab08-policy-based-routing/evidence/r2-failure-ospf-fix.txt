@@ -1,0 +1,9 @@
+真实 VPCS 跟踪节选；原始控制台字节流保存在本地。
+
+VPCS> trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   0.485 ms  0.307 ms  0.433 ms
+ 2   1.1.1.2   0.802 ms  0.720 ms  0.646 ms
+ 3   3.0.0.2   1.268 ms  1.176 ms  1.142 ms
+ 4   5.0.0.2   1.724 ms  1.312 ms  2.249 ms
+ 5   *202.100.199.18   1.576 ms (ICMP type:3, code:3, Destination port unreachable)

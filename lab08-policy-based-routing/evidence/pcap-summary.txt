@@ -1,0 +1,2 @@
+r1: 180.10.2.65: 5 echo requests
+r2: 180.10.2.66: 5 echo requests
