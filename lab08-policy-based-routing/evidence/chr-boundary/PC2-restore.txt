@@ -1,0 +1,20 @@
+ip 176.16.60.10/16 176.16.1.1
+Checking for duplicate address...
+VPCS : 176.16.60.10 255.255.0.0 gateway 176.16.1.1
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 176.16.60.10/16
+GATEWAY     : 176.16.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 10080
+RHOST:PORT  : 127.0.0.1:10081
+MTU         : 1500
+
+VPCS> save
+Saving startup configuration to startup.vpc
+.  done
+
+VPCS> 

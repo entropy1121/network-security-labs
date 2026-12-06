@@ -1,0 +1,84 @@
+cMikroTik 7.23.8 (long-term)
+gxyR4 Login: 
+cMikroTik 7.23.8 (long-term)
+gxyR4 Login: 
+cMikroTik 7.23.8 (long-term)
+gxyR4 Login: admin
+Password: 
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.23.8 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+2026-12-01 03:37:36 system,error,critical router was rebooted without proper shut
+down
+2026-12-01 04:06:41 system,error,critical router was rebooted without proper shut
+down
+2026-12-06 11:42:21 system,error,critical router was rebooted without proper shut
+down
+
+Change your password (Ctrl-C to skip)
+**************                                                                 new password> new password> 
+[admin@gxyR4] >                                                                [admin@gxyR4] > [admin@gxyR4] > 
+[admin@gxyR4] >                                                                [admin@gxyR4] > /export hide-sensitive[admin@gxyR4] > /export hide-sensitive
+# 2026-12-06 11:50:53 by RouterOS 7.23.8
+# system id = eBU/XwIQ+UP
+#
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+/routing ospf instance
+add name=lab router-id=10.255.0.5
+/routing ospf area
+add instance=lab name=backbone
+/ip address
+add address=4.0.0.2/8 interface=ether1 network=4.0.0.0
+add address=6.0.0.1/8 interface=ether2 network=6.0.0.0
+add address=7.0.0.2/8 interface=ether3 network=7.0.0.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip route
+add dst-address=0.0.0.0/0 gateway=4.0.0.1
+/routing ospf interface-template
+add area=backbone networks=4.0.0.0/8
+add area=backbone networks=6.0.0.0/8
+add area=backbone networks=7.0.0.0/8
+/system identity
+set name=gxyR4
+[admin@gxyR4] >                                                                [admin@gxyR4] > [admin@gxyR4] > 
+[admin@gxyR4] >                                                                [admin@gxyR4] > 

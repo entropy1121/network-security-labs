@@ -1,0 +1,25 @@
+84 bytes from 180.10.2.1 icmp_seq=2 ttl=64 time=0.531 ms
+84 bytes from 180.10.2.1 icmp_seq=3 ttl=64 time=0.556 ms
+84 bytes from 180.10.2.1 icmp_seq=4 ttl=64 time=0.776 ms
+84 bytes from 180.10.2.1 icmp_seq=5 ttl=64 time=0.912 ms
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 180.10.2.65/24
+GATEWAY     : 180.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10088
+RHOST:PORT  : 127.0.0.1:10089
+MTU         : 1500
+
+VPCS> trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   0.450 ms  0.329 ms  0.404 ms
+ 2   2.2.2.2   0.684 ms  1.386 ms  1.236 ms
+ 3   4.0.0.2   1.316 ms  1.654 ms  1.552 ms
+ 4   5.0.0.2   1.493 ms  1.829 ms  1.713 ms
+ 5   *202.100.199.18   1.927 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

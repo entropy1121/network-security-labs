@@ -1,0 +1,14 @@
+/ip route disable [find where dst-address=0.0.0.0/0 and gateway=5.0.0.1][admin@gxyR5] > /ip route disable [find where dst-address=0.0.0.0/0 and gateway=5.0.0.1]
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip route print detail without-paging where dst-address=0.0.0.0/0[admin@gxyR5] > /ip route print detail without-paging where dst-address=0.0.0.0/0
+Flags: D - DYNAMIC; X - DISABLED, I - INACTIVE, A - ACTIVE; 
+c - CONNECT, s - STATIC, r - RIP, b - BGP, o - OSPF, i - IS-IS, d - DHCP, v - VPN, m - MODEM, y - BGP
+-MPLS-VPN;
+H - HW-OFFLOADED; + - ECMP 
+ 0  Xs   dst-address=0.0.0.0/0 gateway=5.0.0.1 
+
+ 1  As   dst-address=0.0.0.0/0 routing-table=main gateway=6.0.0.1 immediate-gw=6.0.0.1%ether2 
+         distance=1 scope=30 target-scope=10 
+
+[admin@gxyR5] > 
+[admin@gxyR5] > 

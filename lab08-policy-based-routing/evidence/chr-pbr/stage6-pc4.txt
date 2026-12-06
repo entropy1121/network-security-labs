@@ -1,0 +1,9 @@
+trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   0.392 ms  0.405 ms  0.362 ms
+ 2   1.1.1.2   0.742 ms  0.594 ms  0.729 ms
+ 3   3.0.0.2   1.787 ms  0.987 ms  1.040 ms
+ 4   5.0.0.2   1.427 ms  1.298 ms  1.104 ms
+ 5   *202.100.199.18   1.565 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

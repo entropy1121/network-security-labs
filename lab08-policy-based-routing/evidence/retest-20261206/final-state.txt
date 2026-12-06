@@ -1,0 +1,96 @@
+cMikroTik 7.23.8 (long-term)
+gxySW1 Login: 
+cMikroTik 7.23.8 (long-term)
+gxySW1 Login: 
+cMikroTik 7.23.8 (long-term)
+gxySW1 Login: admin
+Password: 
+Z  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.23.8 (c) 1999-2026       https://www.mikrotik.com/
+
+
+Press F1 for help
+
+
+2026-12-01 03:37:36 system,error,critical router was rebooted without proper shut
+down
+2026-12-01 04:06:40 system,error,critical router was rebooted without proper shut
+down
+2026-12-06 11:42:20 system,error,critical router was rebooted without proper shut
+down
+2026-12-06 11:55:58 system,error,critical router was rebooted without proper shut
+down
+
+Change your password (Ctrl-C to skip)
+**************                                                                 new password> new password> 
+[admin@gxySW1] >                                                               [admin@gxySW1] > [admin@gxySW1] > 
+[admin@gxySW1] >                                                               [admin@gxySW1] > /interface print without-paging[admin@gxySW1] > /interface print without-paging
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAC-ADDRESS
+#    NAME    TYPE      ACTUAL-MTU  L2MTU  MAC-ADDRESS      
+0 R  ether1  ether           1500         0C:C8:AA:5B:00:00
+1 R  ether2  ether           1500         0C:C8:AA:5B:00:01
+2 RS ether3  ether           1500         0C:C8:AA:5B:00:02
+3 RS ether4  ether           1500         0C:C8:AA:5B:00:03
+4 R  lan     bridge          1500  65535  0C:C8:AA:5B:00:02
+5 R  lo      loopback       65536         00:00:00:00:00:00
+6 R  vlan10  vlan            1500  65531  0C:C8:AA:5B:00:02
+7 R  vlan20  vlan            1500  65531  0C:C8:AA:5B:00:02
+
+[admin@gxySW1] >                                                               [admin@gxySW1] > [admin@gxySW1] > 
+[admin@gxySW1] >                                                               [admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 
+      passthrough=no dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr 
+      in-interface=vlan10 
+
+ 1    chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no 
+      dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2    chain=prerouting action=mark-routing new-routing-mark=even passthrough=no
+      dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] >                                                               [admin@gxySW1] > [admin@gxySW1] > 
+[admin@gxySW1] >                                                               [admin@gxySW1] > /routing ospf neighbor print without-paging[admin@gxySW1] > /routing ospf neighbor print without-paging
+Flags: V - VIRTUAL; D - DYNAMIC 
+ 0  D instance=lab area=backbone interface=ether1 address=1.1.1.2 priority=128 
+      router-id=10.255.0.2 dr=1.1.1.2 bdr=1.1.1.1 state="Full" 
+      state-changes=5 adjacency=13s timeout=32s 
+
+ 1  D instance=lab area=backbone interface=ether2 address=2.2.2.2 priority=128 
+      router-id=10.255.0.3 dr=2.2.2.2 bdr=2.2.2.1 state="Full" 
+      state-changes=6 adjacency=13s timeout=32s 
+
+[admin@gxySW1] >                                                               [admin@gxySW1] > [admin@gxySW1] > 
+[admin@gxySW1] >                                                               [admin@gxySW1] > 

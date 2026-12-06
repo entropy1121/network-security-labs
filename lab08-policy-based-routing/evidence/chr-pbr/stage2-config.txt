@@ -1,0 +1,94 @@
+/ip firewall mangle set [find where new-routing-mark=via-r1] dst-address=!180.10.2.
+0/24in@gxySW1] > /ip firewall mangle set [find where new-routing-mark=via-r1] dst-address=!180.10.2.0
+/24
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing table add name=odd fib[admin@gxySW1] > /routing table add name=odd fib
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing table add name=even fib[admin@gxySW1] > /routing table add name=even fib
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=odd distance
+=1dmin@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=odd distance=
+1
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=even distanc
+e=1min@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=even distance
+=1
+[admin@gxySW1] > 
+[admin@gxySW1] > :for i from=64 to=94 step=2 do={ /ip firewall address-list add list=even address=("
+180.10.2." . $i) }:for i from=64 to=94 step=2 do={ /ip firewall address-list add list=even address=("1
+80.10.2." . $i) }
+[admin@gxySW1] > 
+[admin@gxySW1] > :for i from=65 to=95 step=2 do={ /ip firewall address-list add list=odd address=("1
+80.10.2." . $i) }:for i from=65 to=95 step=2 do={ /ip firewall address-list add list=odd address=("18
+0.10.2." . $i) }
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle add chain=prerouting in-interface=vlan20 dst-address=!176.16.0.
+0/16 src-address-list=odd action=mark-routing new-routing-mark=odd passthrough=no[admin@gxySW1] > /ip firewall mangle add chain=prerouting in-interface=vlan20 dst-address=!176.16.0.0
+/16 src-address-list=odd action=mark-routing new-routing-mark=odd passthrough=no
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle add chain=prerouting in-interface=vlan20 dst-address=!176.16.0.
+0/16 src-address-list=even action=mark-routing new-routing-mark=even passthrough=no[admin@gxySW1] > /ip firewall mangle add chain=prerouting in-interface=vlan20 dst-address=!176.16.0.0
+/16 src-address-list=even action=mark-routing new-routing-mark=even passthrough=no
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall address-list print without-paging[admin@gxySW1] > /ip firewall address-list print without-paging
+Columns: LIST, ADDRESS, CREATION-TIME
+ # LIST        ADDRESS          CREATION-TIME      
+ 0 vlan10-pbr  176.16.60.0/22   2026-12-01 03:21:47
+ 1 vlan10-pbr  176.16.64.0/19   2026-12-01 03:21:48
+ 2 vlan10-pbr  176.16.96.0/22   2026-12-01 03:21:49
+ 3 vlan10-pbr  176.16.100.0/24  2026-12-01 03:21:49
+ 4 even        180.10.2.64      2026-12-01 03:22:37
+ 5 even        180.10.2.66      2026-12-01 03:22:37
+ 6 even        180.10.2.68      2026-12-01 03:22:37
+ 7 even        180.10.2.70      2026-12-01 03:22:37
+ 8 even        180.10.2.72      2026-12-01 03:22:37
+ 9 even        180.10.2.74      2026-12-01 03:22:37
+10 even        180.10.2.76      2026-12-01 03:22:37
+11 even        180.10.2.78      2026-12-01 03:22:37
+12 even        180.10.2.80      2026-12-01 03:22:37
+13 even        180.10.2.82      2026-12-01 03:22:37
+14 even        180.10.2.84      2026-12-01 03:22:37
+15 even        180.10.2.86      2026-12-01 03:22:37
+16 even        180.10.2.88      2026-12-01 03:22:37
+17 even        180.10.2.90      2026-12-01 03:22:37
+18 even        180.10.2.92      2026-12-01 03:22:37
+19 even        180.10.2.94      2026-12-01 03:22:37
+20 odd         180.10.2.65      2026-12-01 03:22:38
+21 odd         180.10.2.67      2026-12-01 03:22:38
+22 odd         180.10.2.69      2026-12-01 03:22:38
+23 odd         180.10.2.71      2026-12-01 03:22:38
+24 odd         180.10.2.73      2026-12-01 03:22:38
+25 odd         180.10.2.75      2026-12-01 03:22:38
+26 odd         180.10.2.77      2026-12-01 03:22:38
+27 odd         180.10.2.79      2026-12-01 03:22:38
+28 odd         180.10.2.81      2026-12-01 03:22:38
+29 odd         180.10.2.83      2026-12-01 03:22:38
+30 odd         180.10.2.85      2026-12-01 03:22:38
+31 odd         180.10.2.87      2026-12-01 03:22:38
+32 odd         180.10.2.89      2026-12-01 03:22:38
+33 odd         180.10.2.91      2026-12-01 03:22:38
+34 odd         180.10.2.93      2026-12-01 03:22:38
+35 odd         180.10.2.95      2026-12-01 03:22:38
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 passthrough=no 
+      dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr in-interface=vlan10 
+
+ 1    chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no 
+      dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2    chain=prerouting action=mark-routing new-routing-mark=even passthrough=no 
+      dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print without-paging where routing-table=odd or routing-table=even[admin@gxySW1] > /ip route print without-paging where routing-table=odd or routing-table=even
+Flags: A - ACTIVE; s - STATIC
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#    DST-ADDRESS  GATEWAY  ROUTING-TABLE  DISTANCE
+3 As 0.0.0.0/0    1.1.1.2  odd                   1
+4 As 0.0.0.0/0    2.2.2.2  even                  1
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

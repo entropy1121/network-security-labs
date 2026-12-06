@@ -1,0 +1,7 @@
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle enable [find where in-interface=vlan20][admin@gxySW1] > /ip firewall mangle enable [find where in-interface=vlan20]
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface disable ether1[admin@gxySW1] > /interface disable ether1
+[admin@gxySW1] > 
+[admin@gxySW1] > 

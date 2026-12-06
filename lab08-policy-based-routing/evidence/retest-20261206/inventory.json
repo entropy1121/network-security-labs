@@ -1,0 +1,86 @@
+[
+  {
+    "name": "gxySW1",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5002
+  },
+  {
+    "name": "gxyR1",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5004
+  },
+  {
+    "name": "gxyR2",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5006
+  },
+  {
+    "name": "gxyR3",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5008
+  },
+  {
+    "name": "gxyR4",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5010
+  },
+  {
+    "name": "gxyR5",
+    "node_type": "qemu",
+    "status": "started",
+    "console": 5012
+  },
+  {
+    "name": "Switch1",
+    "node_type": "ethernet_switch",
+    "status": "started",
+    "console": 5014
+  },
+  {
+    "name": "Switch2",
+    "node_type": "ethernet_switch",
+    "status": "started",
+    "console": 5015
+  },
+  {
+    "name": "PC1",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5016
+  },
+  {
+    "name": "PC2",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5018
+  },
+  {
+    "name": "PC3",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5020
+  },
+  {
+    "name": "PC4",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5022
+  },
+  {
+    "name": "PC5",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5024
+  },
+  {
+    "name": "PC6",
+    "node_type": "vpcs",
+    "status": "started",
+    "console": 5026
+  }
+]

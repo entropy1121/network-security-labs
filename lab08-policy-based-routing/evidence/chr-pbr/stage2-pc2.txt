@@ -1,0 +1,6 @@
+trace 180.10.2.65
+trace to 180.10.2.65, 8 hops max, press Ctrl+C to stop
+ 1   176.16.1.1   0.790 ms  0.386 ms  0.376 ms
+ 2   *180.10.2.65   0.896 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

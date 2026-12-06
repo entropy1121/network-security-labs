@@ -1,0 +1,24 @@
+ip 176.16.100.255/16 176.16.1.1
+Checking for duplicate address...
+VPCS : 176.16.100.255 255.255.0.0 gateway 176.16.1.1
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 176.16.100.255/16
+GATEWAY     : 176.16.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 10080
+RHOST:PORT  : 127.0.0.1:10081
+MTU         : 1500
+
+VPCS> trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   176.16.1.1   0.866 ms  0.413 ms  0.328 ms
+ 2   1.1.1.2   1.777 ms  0.833 ms  0.786 ms
+ 3   3.0.0.2   1.751 ms  2.081 ms  1.418 ms
+ 4   6.0.0.2   2.694 ms  3.833 ms  2.121 ms
+ 5   *202.100.199.18   2.660 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

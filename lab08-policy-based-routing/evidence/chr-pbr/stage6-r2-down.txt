@@ -1,0 +1,31 @@
+/interface enable ether1[admin@gxySW1] > /interface enable ether1
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface disable ether2[admin@gxySW1] > /interface disable ether2
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface print without-paging[admin@gxySW1] > /interface print without-paging
+Flags: X - DISABLED; R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAC-ADDRESS
+#     NAME    TYPE      ACTUAL-MTU  L2MTU  MAC-ADDRESS      
+0  R  ether1  ether           1500         0C:C8:AA:5B:00:00
+1 X   ether2  ether           1500         0C:C8:AA:5B:00:01
+2  RS ether3  ether           1500         0C:C8:AA:5B:00:02
+3  RS ether4  ether           1500         0C:C8:AA:5B:00:03
+4  R  lan     bridge          1500  65535  0C:C8:AA:5B:00:02
+5  R  lo      loopback       65536         00:00:00:00:00:00
+6  R  vlan10  vlan            1500  65531  0C:C8:AA:5B:00:02
+7  R  vlan20  vlan            1500  65531  0C:C8:AA:5B:00:02
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print detail without-paging where routing-table=even[admin@gxySW1] > /ip route print detail without-paging where routing-table=even
+Flags: D - DYNAMIC; X - DISABLED, I - INACTIVE, A - ACTIVE; 
+c - CONNECT, s - STATIC, r - RIP, b - BGP, o - OSPF, i - IS-IS, d - DHCP, v - VPN, m - MODEM, y - BGP
+-MPLS-VPN;
+H - HW-OFFLOADED; + - ECMP 
+ 4  Is   dst-address=0.0.0.0/0 routing-table=even gateway=2.2.2.2 immediate-gw="" 
+         check-gateway=ping distance=1 scope=30 target-scope=10 
+
+ 6  As   dst-address=0.0.0.0/0 routing-table=even gateway=1.1.1.2 immediate-gw=1.1.1.2%ether1 
+         check-gateway=ping distance=2 scope=30 target-scope=10 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

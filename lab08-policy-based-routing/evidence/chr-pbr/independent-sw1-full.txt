@@ -1,0 +1,22 @@
+/routing ospf neighbor print without-paging[admin@gxySW1] > /routing ospf neighbor print without-paging
+Flags: V - VIRTUAL; D - DYNAMIC 
+ 0  D instance=lab area=backbone interface=ether1 address=1.1.1.2 priority=128 router-id=10.255.0.2
+      dr=1.1.1.2 bdr=1.1.1.1 state="Full" state-changes=6 adjacency=24s timeout=31s 
+
+ 1  D instance=lab area=backbone interface=ether2 address=2.2.2.2 priority=128 router-id=10.255.0.3
+      dr=2.2.2.2 bdr=2.2.2.1 state="Full" state-changes=5 adjacency=24s timeout=31s 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 passthrough=no 
+      dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr in-interface=vlan10 
+
+ 1    chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no 
+      dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2    chain=prerouting action=mark-routing new-routing-mark=even passthrough=no 
+      dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

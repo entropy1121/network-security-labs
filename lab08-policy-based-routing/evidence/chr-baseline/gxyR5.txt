@@ -1,0 +1,103 @@
+cMikroTik 7.23.8 (long-term)
+CHR Login: 
+cMikroTik 7.23.8 (long-term)
+CHR Login: 
+cMikroTik 7.23.8 (long-term)
+CHR Login: admin
+Password: 
+Z  DH     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.23.8 (c) 1999-2026       https://www.mikrotik.com/
+
+
+
+Do you want to see the software license? [Y/n]: n
+
+Press F1 for help
+
+
+
+Change your password (Ctrl-C to skip)
+new password> 
+[admin@CHR] > /system identity set name=gxyR5[admin@CHR] > /system identity set name=gxyR5
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip address add address=5.0.0.2/8 interface=ether1[admin@gxyR5] > /ip address add address=5.0.0.2/8 interface=ether1
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip address add address=6.0.0.2/8 interface=ether2[admin@gxyR5] > /ip address add address=6.0.0.2/8 interface=ether2
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip address add address=100.16.16.65/27 interface=ether3[admin@gxyR5] > /ip address add address=100.16.16.65/27 interface=ether3
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip address add address=202.100.199.17/28 interface=ether4[admin@gxyR5] > /ip address add address=202.100.199.17/28 interface=ether4
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip route add dst-address=0.0.0.0/0 gateway=5.0.0.1[admin@gxyR5] > /ip route add dst-address=0.0.0.0/0 gateway=5.0.0.1
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip route add dst-address=0.0.0.0/0 gateway=6.0.0.1[admin@gxyR5] > /ip route add dst-address=0.0.0.0/0 gateway=6.0.0.1
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf instance add name=lab router-id=10.255.0.6[admin@gxyR5] > /routing ospf instance add name=lab router-id=10.255.0.6
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf area add name=backbone instance=lab area-id=0.0.0.0[admin@gxyR5] > /routing ospf area add name=backbone instance=lab area-id=0.0.0.0
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf interface-template add networks=5.0.0.0/8 area=backbone[admin@gxyR5] > /routing ospf interface-template add networks=5.0.0.0/8 area=backbone
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf interface-template add networks=6.0.0.0/8 area=backbone[admin@gxyR5] > /routing ospf interface-template add networks=6.0.0.0/8 area=backbone
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf interface-template add networks=100.16.16.64/27 area=backbone[admin@gxyR5] > /routing ospf interface-template add networks=100.16.16.64/27 area=backbone
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf interface-template add networks=202.100.199.16/28 area=backbone[admin@gxyR5] > /routing ospf interface-template add networks=202.100.199.16/28 area=backbone
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip address print without-paging[admin@gxyR5] > /ip address print without-paging
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+# ADDRESS            NETWORK         INTERFACE  VRF 
+0 5.0.0.2/8          5.0.0.0         ether1     main
+1 6.0.0.2/8          6.0.0.0         ether2     main
+2 100.16.16.65/27    100.16.16.64    ether3     main
+3 202.100.199.17/28  202.100.199.16  ether4     main
+
+[admin@gxyR5] > 
+[admin@gxyR5] > /routing ospf neighbor print without-paging[admin@gxyR5] > /routing ospf neighbor print without-paging
+Flags: V - VIRTUAL; D - DYNAMIC 
+
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip route print without-paging[admin@gxyR5] > /ip route print without-paging
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS        GATEWAY  ROUTING-TABLE  DISTANCE
+0  As+ 0.0.0.0/0          5.0.0.1  main                  1
+1  As+ 0.0.0.0/0          6.0.0.1  main                  1
+  DAc  5.0.0.0/8          ether1   main                  0
+  DAc  6.0.0.0/8          ether2   main                  0
+  DAc  100.16.16.64/27    ether3   main                  0
+  DAc  202.100.199.16/28  ether4   main                  0
+
+[admin@gxyR5] > 
+[admin@gxyR5] > 

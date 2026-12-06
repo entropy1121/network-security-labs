@@ -1,0 +1,29 @@
+
+[admin@gxyR1] > 
+[admin@gxyR1] > /export hide-sensitive[admin@gxyR1] > /export hide-sensitive
+# 2026-12-06 11:50:06 by RouterOS 7.23.8
+# system id = LzWKTLnGL3J
+#
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+/routing ospf instance
+add name=lab router-id=10.255.0.2
+/routing ospf area
+add instance=lab name=backbone
+/ip address
+add address=1.1.1.2/8 interface=ether1 network=1.0.0.0
+add address=3.0.0.1/8 interface=ether2 network=3.0.0.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip route
+add dst-address=0.0.0.0/0 gateway=1.1.1.1
+/routing ospf interface-template
+add area=backbone networks=1.0.0.0/8
+add area=backbone networks=3.0.0.0/8
+/system identity
+set name=gxyR1
+[admin@gxyR1] > 
+[admin@gxyR1] > 

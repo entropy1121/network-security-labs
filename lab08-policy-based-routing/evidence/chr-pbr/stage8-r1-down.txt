@@ -1,0 +1,15 @@
+/interface disable ether1[admin@gxySW1] > /interface disable ether1
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print detail without-paging where routing-table=odd[admin@gxySW1] > /ip route print detail without-paging where routing-table=odd
+Flags: D - DYNAMIC; X - DISABLED, I - INACTIVE, A - ACTIVE; 
+c - CONNECT, s - STATIC, r - RIP, b - BGP, o - OSPF, i - IS-IS, d - DHCP, v - VPN, m - MODEM, y - BGP
+-MPLS-VPN;
+H - HW-OFFLOADED; + - ECMP 
+ 3  Is   dst-address=0.0.0.0/0 routing-table=odd gateway=1.1.1.2 immediate-gw="" check-gateway=ping
+         distance=1 scope=30 target-scope=10 
+
+ 4  As   dst-address=0.0.0.0/0 routing-table=odd gateway=2.2.2.2 immediate-gw=2.2.2.2%ether2 
+         check-gateway=ping distance=2 scope=30 target-scope=10 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

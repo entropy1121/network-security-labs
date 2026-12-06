@@ -1,0 +1,23 @@
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 passthrough=no dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr in-interface=vlan10 
+
+ 1    chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2    chain=prerouting action=mark-routing new-routing-mark=even passthrough=no dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle disable 1,2[admin@gxySW1] > /ip firewall mangle disable 1,2
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 passthrough=no dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr in-interface=vlan10 
+
+ 1 X  chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2 X  chain=prerouting action=mark-routing new-routing-mark=even passthrough=no dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

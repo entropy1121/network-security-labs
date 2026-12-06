@@ -1,0 +1,9 @@
+ping 202.100.199.18
+
+84 bytes from 202.100.199.18 icmp_seq=1 ttl=60 time=2.727 ms
+84 bytes from 202.100.199.18 icmp_seq=2 ttl=60 time=3.051 ms
+84 bytes from 202.100.199.18 icmp_seq=3 ttl=60 time=2.902 ms
+84 bytes from 202.100.199.18 icmp_seq=4 ttl=60 time=4.215 ms
+84 bytes from 202.100.199.18 icmp_seq=5 ttl=60 time=4.009 ms
+
+VPCS> 

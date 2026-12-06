@@ -1,0 +1,19 @@
+/ip route print detail without-paging where dst-address=180.10.[admin@gxyR5] > /ip route print detail without-paging where dst-address=180.10><ithout-paging where dst-address=180.10.2                                      <ithout-paging where dst-address=180.10.2.0/24 or dst-address=176.16.0.0/16<ithout-paging where dst-address=180.10.2.0/24 or dst-address=176.16.0.0/16
+Flags: D - DYNAMIC; X - DISABLED, I - INACTIVE, A - ACTIVE; 
+c - CONNECT, s - STATIC, r - RIP, b - BGP, o - OSPF, i - IS-IS, d - DHCP, v - VPN
+, m - MODEM, y - BGP-MPLS-VPN;
+H - HW-OFFLOADED; + - ECMP 
+   DAo + dst-address=176.16.0.0/16 routing-table=main gateway=5.0.0.1%ether1 
+         immediate-gw=5.0.0.1%ether1 distance=110 scope=20 target-scope=10 
+
+   DAo + dst-address=176.16.0.0/16 routing-table=main gateway=6.0.0.1%ether2 
+         immediate-gw=6.0.0.1%ether2 distance=110 scope=20 target-scope=10 
+
+   DAo + dst-address=180.10.2.0/24 routing-table=main gateway=5.0.0.1%ether1 
+         immediate-gw=5.0.0.1%ether1 distance=110 scope=20 target-scope=10 
+
+   DAo + dst-address=180.10.2.0/24 routing-table=main gateway=6.0.0.1%ether2 
+         immediate-gw=6.0.0.1%ether2 distance=110 scope=20 target-scope=10 
+
+[admin@gxyR5] >                                                                [admin@gxyR5] > [admin@gxyR5] > 
+[admin@gxyR5] >                                                                [admin@gxyR5] > 

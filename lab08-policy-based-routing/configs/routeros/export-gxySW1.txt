@@ -1,0 +1,95 @@
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /export hide-sensitive[admin@gxySW1] > /export hide-sensitive
+# 2026-12-06 11:50:05 by RouterOS 7.23.8
+# system id = 5W7xU1WOllG
+#
+/interface bridge
+add name=lan vlan-filtering=yes
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+/interface vlan
+add interface=lan name=vlan10 vlan-id=10
+add interface=lan name=vlan20 vlan-id=20
+/routing ospf instance
+add name=lab router-id=10.255.0.1
+/routing ospf area
+add instance=lab name=backbone
+/routing table
+add fib name=via-r1
+add fib name=odd
+add fib name=even
+/interface bridge port
+add bridge=lan interface=ether3 pvid=20
+add bridge=lan interface=ether4 pvid=10
+/interface bridge vlan
+add bridge=lan tagged=lan untagged=ether3 vlan-ids=20
+add bridge=lan tagged=lan untagged=ether4 vlan-ids=10
+/ip address
+add address=1.1.1.1/8 interface=ether1 network=1.0.0.0
+add address=2.2.2.1/8 interface=ether2 network=2.0.0.0
+add address=176.16.1.1/16 interface=vlan10 network=176.16.0.0
+add address=180.10.2.1/24 interface=vlan20 network=180.10.2.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip firewall address-list
+add address=176.16.60.0/22 list=vlan10-pbr
+add address=176.16.64.0/19 list=vlan10-pbr
+add address=176.16.96.0/22 list=vlan10-pbr
+add address=176.16.100.0/24 list=vlan10-pbr
+add address=180.10.2.64 list=even
+add address=180.10.2.66 list=even
+add address=180.10.2.68 list=even
+add address=180.10.2.70 list=even
+add address=180.10.2.72 list=even
+add address=180.10.2.74 list=even
+add address=180.10.2.76 list=even
+add address=180.10.2.78 list=even
+add address=180.10.2.80 list=even
+add address=180.10.2.82 list=even
+add address=180.10.2.84 list=even
+add address=180.10.2.86 list=even
+add address=180.10.2.88 list=even
+add address=180.10.2.90 list=even
+add address=180.10.2.92 list=even
+add address=180.10.2.94 list=even
+add address=180.10.2.65 list=odd
+add address=180.10.2.67 list=odd
+add address=180.10.2.69 list=odd
+add address=180.10.2.71 list=odd
+add address=180.10.2.73 list=odd
+add address=180.10.2.75 list=odd
+add address=180.10.2.77 list=odd
+add address=180.10.2.79 list=odd
+add address=180.10.2.81 list=odd
+add address=180.10.2.83 list=odd
+add address=180.10.2.85 list=odd
+add address=180.10.2.87 list=odd
+add address=180.10.2.89 list=odd
+add address=180.10.2.91 list=odd
+add address=180.10.2.93 list=odd
+add address=180.10.2.95 list=odd
+/ip firewall mangle
+add action=mark-routing chain=prerouting dst-address=!180.10.2.0/24 in-interface=vlan10 new-routing-mark=via-r1 passthrough=no src-address-list=vlan10-pbr
+add action=mark-routing chain=prerouting dst-address=!176.16.0.0/16 in-interface=vlan20 new-routing-mark=odd passthrough=no src-address-list=odd
+add action=mark-routing chain=prerouting dst-address=!176.16.0.0/16 in-interface=vlan20 new-routing-mark=even passthrough=no src-address-list=even
+/ip route
+add dst-address=100.16.16.64/27 gateway=1.1.1.2
+add dst-address=202.100.199.16/28 gateway=2.2.2.2
+add distance=1 dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=via-r1
+add check-gateway=ping distance=1 dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=odd
+add check-gateway=ping distance=1 dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=even
+add check-gateway=ping distance=2 dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=odd
+add check-gateway=ping distance=2 dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=even
+/routing ospf interface-template
+add area=backbone networks=1.0.0.0/8
+add area=backbone networks=2.0.0.0/8
+add area=backbone networks=176.16.0.0/16 passive
+add area=backbone networks=180.10.2.0/24 passive
+/system identity
+set name=gxySW1
+[admin@gxySW1] > 
+[admin@gxySW1] > 

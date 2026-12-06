@@ -1,0 +1,27 @@
+/interface enable ether2[admin@gxySW1] > /interface enable ether2
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface print without-paging[admin@gxySW1] > /interface print without-paging
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAC-ADDRESS
+#    NAME    TYPE      ACTUAL-MTU  L2MTU  MAC-ADDRESS      
+0 R  ether1  ether           1500         0C:C8:AA:5B:00:00
+1    ether2  ether           1500         0C:C8:AA:5B:00:01
+2 RS ether3  ether           1500         0C:C8:AA:5B:00:02
+3 RS ether4  ether           1500         0C:C8:AA:5B:00:03
+4 R  lan     bridge          1500  65535  0C:C8:AA:5B:00:02
+5 R  lo      loopback       65536         00:00:00:00:00:00
+6 R  vlan10  vlan            1500  65531  0C:C8:AA:5B:00:02
+7 R  vlan20  vlan            1500  65531  0C:C8:AA:5B:00:02
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print without-paging where routing-table=odd or routing-table=even[admin@gxySW1] > /ip route print without-paging where routing-table=odd or routing-table=even
+Flags: A - ACTIVE; s - STATIC
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#    DST-ADDRESS  GATEWAY  ROUTING-TABLE  DISTANCE
+3 As 0.0.0.0/0    1.1.1.2  odd                   1
+5  s 0.0.0.0/0    2.2.2.2  odd                   2
+4 As 0.0.0.0/0    2.2.2.2  even                  1
+6  s 0.0.0.0/0    1.1.1.2  even                  2
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

@@ -1,19 +1,27 @@
 id,pdf_pages,requirement,evidence_expected,status,actual_evidence,notes,platform,time
-R01,"2–3,5,7–12",按图搭建拓扑、端口和设备选型,拓扑与实际端口映射,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,GUI 显示 14 节点 15 链路；RouterOS 对照平台，非 Cisco。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R02,14–23,VLAN10/20、SW1 三层接口、二层交换机,show vlan; show ip interface brief; show ip route,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,CHR bridge VLAN?VLAN???????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R03,25–30,R1–R5、PC1–PC6 IP/网关配置,接口与PC实际输出,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,?????????VPCS?????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R04,32–37,静态路由与OSPF 10 area 0,配置与邻居状态,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,RouterOS OSPF area 0?SW1 ???? Full????????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R05,39–40,R5/SW1路由表,show ip route,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,SW1???? baseline-sw1-final.bin?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R06,42–43,PC6到7.0.0.1及7.0.0.2,两条基线路由跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,?????????????????????????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R07,44–46,PC1/PC2到PC5；PC2到PC3,PBR前路由跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,PC1?? PC1-verify.bin?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R08,48–49,VLAN10四条ACL与覆盖范围,show access-list 1,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,?? CIDR ???????????????? Cisco ACL?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R09,50–52,VLAN10 route-map permit 10、接口应用,show route-map; show ip policy,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,? mangle ?????????? route-map?? Cisco ???,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R10,54–55,PC2出口改为R1；记录内网绕行,PC2到PC5和PC3实际跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,??? R1????????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R11,57–60,VLAN10到VLAN20例外 deny 1,ACL 101、route-map与PC2到PC3跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,RouterOS ????????? route-map deny????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R12,62–67,VLAN20奇偶ACL及内网例外，应用PBR,ACL 2/3/100、route-map、show ip policy,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,RouterOS 地址列表与标记规则实现奇偶分流和内网例外；采用 32 个地址项，不是 Cisco wildcard 语法。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R13,69–71,PC3到PC1直连；PC3/PC4外网分别R1/R2,三条跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,PC4??? stage2-pc4.bin???????R1?R2?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R14,72,取消VLAN20策略的对照并恢复,前后跟踪及恢复配置,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,PC4 ??? stage3-pc4.bin?????? stage7?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R15,74–75,关闭SW1 G0/0、观察备份前行为,接口状态与PC3跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,R1??????????? R2???4????????????,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-R16,76–77,有序双next-hop备份；PC3恢复经R2,配置与故障后真实跟踪,FAIL,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,原课件回程条件下未恢复；补充宣告内网 OSPF 前缀后成功，详见 stage8-pc3-ospf-fixed.bin。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-S01,补充,ACL边界、奇偶覆盖与非匹配检查,独立测试结果,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,真实设备验证范围内外边界及奇偶端点；首次两项源地址未变化，另存复测成功。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
-S02,补充,R2侧故障、偶数主机备份至R1、恢复两侧正常,反向故障和恢复跟踪,PASS,原始日志及 PCAP 保存在本地；公开跟踪节选见 evidence/,R2?????R1???????????? stage7-pc3/pc4.bin?,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R01,"2–3,5,7–12",按图搭建拓扑、端口和设备选型,拓扑与实际端口映射,PASS,evidence/screenshots/01-gns3-topology-user.webp,14 节点、15 链路；实际平台为 GNS3/RouterOS，并非 Cisco。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R02,14–23,VLAN10/20、SW1 三层接口、二层交换机,show vlan; show ip interface brief; show ip route,PASS,evidence/chr-baseline/gxySW1.txt,SW1 使用 bridge VLAN 和 VLAN 三层接口；两个内网网关分别为 176.16.1.1 和 180.10.2.1。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R03,25–30,R1–R5、PC1–PC6 IP/网关配置,接口与PC实际输出,PASS,evidence/chr-baseline/,R1–R5 地址及六台 VPCS 的地址和网关见真实基线日志。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R04,32–37,静态路由与OSPF 10 area 0,配置与邻居状态,PASS,evidence/chr-pbr/baseline-sw1-final.txt,RouterOS OSPF backbone area 0；邻居 Full；过程命名不等于 Cisco 过程号。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R05,39–40,R5/SW1路由表,show ip route,PASS,evidence/chr-pbr/baseline-r5-final.txt,SW1 的对应日志为 baseline-sw1-final.txt，R5 为 baseline-r5-final.txt。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R06,42–43,PC6到7.0.0.1及7.0.0.2,两条基线路由跟踪,PASS,evidence/chr-baseline/PC6-verify.txt,两条跟踪到达指定目标；各跳地址以 PC6-verify.txt 为准。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R07,44–46,PC1/PC2到PC5；PC2到PC3,PBR前路由跟踪,PASS,evidence/chr-baseline/PC2-verify.txt,PC1 对应 PC1-verify.txt；PC1/PC2 外网基线经 R2。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R08,48–49,VLAN10四条ACL与覆盖范围,show access-list 1,PASS,evidence/chr-pbr/stage1-config.txt,四个 CIDR 地址列表项匹配目标集合；数学穷举通过，不代表 Cisco ACL 原生验证。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R09,50–52,VLAN10 route-map permit 10、接口应用,show route-map; show ip policy,PASS,evidence/chr-pbr/stage1-config.txt,使用 mangle 与独立路由表实现功能对应，未验证 Cisco route-map 原生命令。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R10,54–55,PC2出口改为R1；记录内网绕行,PC2到PC5和PC3实际跟踪,PASS,evidence/chr-pbr/stage1-pc2.txt,PC2 外网第二跳改为 R1；设置内网例外前存在绕行。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R11,57–60,VLAN10到VLAN20例外 deny 1,ACL 101、route-map与PC2到PC3跟踪,PASS,evidence/chr-pbr/stage2-pc2.txt,排除 VLAN20 目的网段后直达；route-map deny 的含义是返回普通路由。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R12,62–67,VLAN20奇偶ACL及内网例外，应用PBR,ACL 2/3/100、route-map、show ip policy,PASS,evidence/chr-pbr/stage2-config.txt,使用 32 个地址列表项实现奇偶分流，未验证 Cisco 非连续 wildcard 语法。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R13,69–71,PC3到PC1直连；PC3/PC4外网分别R1/R2,三条跟踪,PASS,evidence/chr-pbr/stage2-pc3.txt,PC3/PC4 分别经 R1/R2；PC4 证据为 stage2-pc4.txt。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R14,72,取消VLAN20策略的对照并恢复,前后跟踪及恢复配置,PASS,evidence/chr-pbr/stage3-pc3.txt,取消策略后两台均经 R2；恢复后的证据为 stage10-pc3-restored.txt 和 stage10-pc4-restored.txt。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R15,74–75,关闭SW1 G0/0、观察备份前行为,接口状态与PC3跟踪,PASS,evidence/chr-pbr/stage4-pc3.txt,观察到切向 R2，但后续超时；仅表示完成行为观察。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+R16,76–77,有序双next-hop备份；PC3恢复经R2,配置与故障后真实跟踪,FAIL,evidence/chr-pbr/stage5-pc3.txt,原课件回程条件下未恢复，保留 FAIL；补充 OSPF 内网宣告后的成功单独列为 S03。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+S01,补充,ACL边界、奇偶覆盖与非匹配检查,独立测试结果,PASS,evidence/chr-boundary/,真实边界转发及数学覆盖均已检查；首次源地址变更未成功的两项另存复测证据。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+S02,补充,R2侧故障、偶数主机备份至R1、恢复两侧正常,反向故障和恢复跟踪,PASS,evidence/chr-pbr/stage6-pc4.txt,原测试的 R2 故障路径见 stage6-pc4.txt；补充 OSPF 回程后的双向结果另列 S03。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+S03,补充,补充 OSPF 回程后的双向故障切换及恢复,故障与恢复跟踪,PASS,evidence/chr-pbr/stage9-pc4-ospf-fixed-retest.txt,R1 故障见 stage8-pc3-ospf-fixed.txt；不替代 R16 的原条件失败。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-01
+S04,39,R5完整路由表,原始CLI与派生结果图,PASS,evidence/chr-pbr/baseline-r5-final.txt,原始表完整保留，新增图5。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S05,42–43,PC6到7.0.0.1和7.0.0.2,原始CLI与派生结果图,PASS,evidence/chr-baseline/PC6-verify.txt,两条跟踪均到达，新增图6。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S06,44,PC1到PC5基线,原始CLI与派生结果图,PASS,evidence/chr-baseline/PC1-verify.txt,第二跳R2，新增图7。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S07,69,PC3到PC1内网直连,原始CLI与派生结果图,PASS,evidence/retest-20261206/settled/internal-exception.txt,经SW1直达，新增图13。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S08,74–75,无备用下一跳时关闭R1的失败对照,原始CLI与派生结果图,PASS,evidence/chr-pbr/stage4-r1-down.txt,odd表仅单下一跳；stage4-pc3.txt第4跳起超时，新增图16。PASS表示完成失败对照观察。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S09,补充,六台PC全网IP互通,原始CLI与派生结果图,PASS,evidence/retest-20261206/allpairs-results.json,30/30有向主机对通过，每对3/3响应，共90/90响应，新增图20。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06
+S10,补充,工程保存与重启验证,原始CLI与派生结果图,PASS,evidence/retest-20261206/archive-restart-results.json,停止后保存工程副本，重启后PC3经R1、PC4经R2到达PC5。,GNS3 2.2.61 / RouterOS 7.23.8,2026-12-06

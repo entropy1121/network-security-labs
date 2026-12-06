@@ -1,0 +1,114 @@
+
+cMikroTik 7.23.8 (long-term)
+CHR Login: 
+cMikroTik 7.23.8 (long-term)
+CHR Login: admin
+Password: 
+Z  DH     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  MMM      MMM       KKK                          TTTTTTTTTTT      KKK
+  MMMM    MMMM       KKK                          TTTTTTTTTTT      KKK
+  MMM MMMM MMM  III  KKK  KKK  RRRRRR     OOOOOO      TTT     III  KKK  KKK
+  MMM  MM  MMM  III  KKKKK     RRR  RRR  OOO  OOO     TTT     III  KKKKK
+  MMM      MMM  III  KKK KKK   RRRRRR    OOO  OOO     TTT     III  KKK KKK
+  MMM      MMM  III  KKK  KKK  RRR  RRR   OOOOOO      TTT     III  KKK  KKK
+
+  MikroTik RouterOS 7.23.8 (c) 1999-2026       https://www.mikrotik.com/
+
+
+
+Do you want to see the software license? [Y/n]: n
+
+Press F1 for help
+
+
+
+Change your password (Ctrl-C to skip)
+new password> 
+[admin@CHR] > /system identity set name=gxySW1[admin@CHR] > /system identity set name=gxySW1
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip address add address=1.1.1.1/8 interface=ether1[admin@gxySW1] > /ip address add address=1.1.1.1/8 interface=ether1
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip address add address=2.2.2.1/8 interface=ether2[admin@gxySW1] > /ip address add address=2.2.2.1/8 interface=ether2
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge add name=lan vlan-filtering=no[admin@gxySW1] > /interface bridge add name=lan vlan-filtering=no
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge port add bridge=lan interface=ether3 pvid=20[admin@gxySW1] > /interface bridge port add bridge=lan interface=ether3 pvid=20
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge port add bridge=lan interface=ether4 pvid=10[admin@gxySW1] > /interface bridge port add bridge=lan interface=ether4 pvid=10
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge vlan add bridge=lan tagged=lan untagged=ether3 vlan-ids=20[admin@gxySW1] > /interface bridge vlan add bridge=lan tagged=lan untagged=ether3 vlan-ids=20
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge vlan add bridge=lan tagged=lan untagged=ether4 vlan-ids=10[admin@gxySW1] > /interface bridge vlan add bridge=lan tagged=lan untagged=ether4 vlan-ids=10
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface vlan add name=vlan10 interface=lan vlan-id=10[admin@gxySW1] > /interface vlan add name=vlan10 interface=lan vlan-id=10
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface vlan add name=vlan20 interface=lan vlan-id=20[admin@gxySW1] > /interface vlan add name=vlan20 interface=lan vlan-id=20
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip address add address=176.16.1.1/16 interface=vlan10[admin@gxySW1] > /ip address add address=176.16.1.1/16 interface=vlan10
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip address add address=180.10.2.1/24 interface=vlan20[admin@gxySW1] > /ip address add address=180.10.2.1/24 interface=vlan20
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface bridge set lan vlan-filtering=yes[admin@gxySW1] > /interface bridge set lan vlan-filtering=yes
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=100.16.16.64/27 gateway=1.1.1.2[admin@gxySW1] > /ip route add dst-address=100.16.16.64/27 gateway=1.1.1.2
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=202.100.199.16/28 gateway=2.2.2.2[admin@gxySW1] > /ip route add dst-address=202.100.199.16/28 gateway=2.2.2.2
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf instance add name=lab router-id=10.255.0.1[admin@gxySW1] > /routing ospf instance add name=lab router-id=10.255.0.1
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf area add name=backbone instance=lab area-id=0.0.0.0[admin@gxySW1] > /routing ospf area add name=backbone instance=lab area-id=0.0.0.0
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf interface-template add networks=1.0.0.0/8 area=backbone[admin@gxySW1] > /routing ospf interface-template add networks=1.0.0.0/8 area=backbone
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf interface-template add networks=2.0.0.0/8 area=backbone[admin@gxySW1] > /routing ospf interface-template add networks=2.0.0.0/8 area=backbone
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip address print without-paging[admin@gxySW1] > /ip address print without-paging
+Columns: ADDRESS, NETWORK, INTERFACE, VRF
+# ADDRESS        NETWORK     INTERFACE  VRF 
+0 1.1.1.1/8      1.0.0.0     ether1     main
+1 2.2.2.1/8      2.0.0.0     ether2     main
+2 176.16.1.1/16  176.16.0.0  vlan10     main
+3 180.10.2.1/24  180.10.2.0  vlan20     main
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf neighbor print without-paging[admin@gxySW1] > /routing ospf neighbor print without-paging
+Flags: V - VIRTUAL; D - DYNAMIC 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print without-paging[admin@gxySW1] > /ip route print without-paging
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#     DST-ADDRESS        GATEWAY  ROUTING-TABLE  DISTANCE
+  DAc 1.0.0.0/8          ether1   main                  0
+  DAc 2.0.0.0/8          ether2   main                  0
+0  As 100.16.16.64/27    1.1.1.2  main                  1
+  DAc 176.16.0.0/16      vlan10   main                  0
+  DAc 180.10.2.0/24      vlan20   main                  0
+1  As 202.100.199.16/28  2.2.2.2  main                  1
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

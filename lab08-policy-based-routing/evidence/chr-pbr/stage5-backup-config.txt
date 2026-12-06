@@ -1,0 +1,33 @@
+/ip route set [find where routing-table=odd and distance=1] check-gateway=ping[admin@gxySW1] > /ip route set [find where routing-table=odd and distance=1] check-gateway=ping
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route set [find where routing-table=even and distance=1] check-gateway=ping[admin@gxySW1] > /ip route set [find where routing-table=even and distance=1] check-gateway=ping
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=odd distance
+=2 check-gateway=ping/ip route add dst-address=0.0.0.0/0 gateway=2.2.2.2@main routing-table=odd distance=
+2 check-gateway=ping
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route add dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=even distanc
+e=2 check-gateway=ping/ip route add dst-address=0.0.0.0/0 gateway=1.1.1.2@main routing-table=even distance
+=2 check-gateway=ping
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print detail without-paging where routing-table=odd or routing-table=even
+[admin@gxySW1] > /ip route print detail without-paging where routing-table=odd or routing-table=even
+
+Flags: D - DYNAMIC; X - DISABLED, I - INACTIVE, A - ACTIVE; 
+c - CONNECT, s - STATIC, r - RIP, b - BGP, o - OSPF, i - IS-IS, d - DHCP, v - VPN, m - MODEM, y - BGP
+-MPLS-VPN;
+H - HW-OFFLOADED; + - ECMP 
+ 3  Is   dst-address=0.0.0.0/0 routing-table=odd gateway=1.1.1.2 immediate-gw="" check-gateway=ping
+         distance=1 scope=30 target-scope=10 
+
+ 5  As   dst-address=0.0.0.0/0 routing-table=odd gateway=2.2.2.2 immediate-gw=2.2.2.2%ether2 
+         check-gateway=ping distance=2 scope=30 target-scope=10 
+
+ 4  As   dst-address=0.0.0.0/0 routing-table=even gateway=2.2.2.2 immediate-gw=2.2.2.2%ether2 
+         check-gateway=ping distance=1 scope=30 target-scope=10 
+
+ 6  Is   dst-address=0.0.0.0/0 routing-table=even gateway=1.1.1.2 immediate-gw="" 
+         check-gateway=ping distance=2 scope=30 target-scope=10 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

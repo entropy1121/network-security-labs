@@ -1,0 +1,11 @@
+/ip route enable [find where dst-address=0.0.0.0/0 and gateway=5.0.0.1][admin@gxyR5] > /ip route enable [find where dst-address=0.0.0.0/0 and gateway=5.0.0.1]
+[admin@gxyR5] > 
+[admin@gxyR5] > /ip route print without-paging where dst-address=0.0.0.0/0[admin@gxyR5] > /ip route print without-paging where dst-address=0.0.0.0/0
+Flags: A - ACTIVE; s - STATIC; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#     DST-ADDRESS  GATEWAY  ROUTING-TABLE  DISTANCE
+1 As+ 0.0.0.0/0    6.0.0.1  main                  1
+0 As+ 0.0.0.0/0    5.0.0.1  main                  1
+
+[admin@gxyR5] > 
+[admin@gxyR5] > 

@@ -1,0 +1,40 @@
+
+Welcome to Virtual PC Simulator, version 0.8.4
+Dedicated to Daling.
+Build time: Sep  2 2026 13:03:00
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+Checking for duplicate address...
+VPCS : 180.10.2.65 255.255.255.0 gateway 180.10.2.1
+
+VPCS> 
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 180.10.2.65/24
+GATEWAY     : 180.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10082
+RHOST:PORT  : 127.0.0.1:10083
+MTU         : 1500
+
+VPCS> trace 202.100.199.18 -m 8
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   0.383 ms  0.291 ms  0.255 ms
+ 2   1.1.1.2   0.733 ms  0.633 ms  0.728 ms
+ 3   3.0.0.2   1.074 ms  0.930 ms  1.040 ms
+ 4   5.0.0.2   1.424 ms  1.270 ms  1.211 ms
+ 5   *202.100.199.18   1.970 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

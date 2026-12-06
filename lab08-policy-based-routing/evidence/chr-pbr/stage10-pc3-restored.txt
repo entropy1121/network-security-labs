@@ -1,0 +1,20 @@
+show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 180.10.2.65/24
+GATEWAY     : 180.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10082
+RHOST:PORT  : 127.0.0.1:10083
+MTU         : 1500
+
+VPCS> trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   0.388 ms  0.416 ms  0.327 ms
+ 2   1.1.1.2   0.734 ms  0.689 ms  0.899 ms
+ 3   3.0.0.2   1.079 ms  1.424 ms  0.878 ms
+ 4   6.0.0.2   1.642 ms  1.305 ms  1.349 ms
+ 5   *202.100.199.18   1.547 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

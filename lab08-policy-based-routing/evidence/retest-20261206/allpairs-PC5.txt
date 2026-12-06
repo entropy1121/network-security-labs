@@ -1,0 +1,43 @@
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 202.100.199.18/28
+GATEWAY     : 202.100.199.17
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 10086
+RHOST:PORT  : 127.0.0.1:10087
+MTU         : 1500
+
+VPCS> ping 176.16.50.10 -c 3
+
+84 bytes from 176.16.50.10 icmp_seq=1 ttl=60 time=3.690 ms
+84 bytes from 176.16.50.10 icmp_seq=2 ttl=60 time=1.887 ms
+84 bytes from 176.16.50.10 icmp_seq=3 ttl=60 time=1.878 ms
+
+VPCS> ping 176.16.60.10 -c 3
+
+84 bytes from 176.16.60.10 icmp_seq=1 ttl=60 time=3.793 ms
+84 bytes from 176.16.60.10 icmp_seq=2 ttl=60 time=2.373 ms
+84 bytes from 176.16.60.10 icmp_seq=3 ttl=60 time=2.093 ms
+
+VPCS> ping 180.10.2.65 -c 3
+
+84 bytes from 180.10.2.65 icmp_seq=1 ttl=60 time=1.771 ms
+84 bytes from 180.10.2.65 icmp_seq=2 ttl=60 time=2.180 ms
+84 bytes from 180.10.2.65 icmp_seq=3 ttl=60 time=2.028 ms
+
+VPCS> ping 180.10.2.66 -c 3
+
+84 bytes from 180.10.2.66 icmp_seq=1 ttl=60 time=2.140 ms
+84 bytes from 180.10.2.66 icmp_seq=2 ttl=60 time=3.232 ms
+84 bytes from 180.10.2.66 icmp_seq=3 ttl=60 time=2.249 ms
+
+VPCS> ping 100.16.16.66 -c 3
+
+84 bytes from 100.16.16.66 icmp_seq=1 ttl=63 time=0.533 ms
+84 bytes from 100.16.16.66 icmp_seq=2 ttl=63 time=0.925 ms
+84 bytes from 100.16.16.66 icmp_seq=3 ttl=63 time=0.888 ms
+
+VPCS> 

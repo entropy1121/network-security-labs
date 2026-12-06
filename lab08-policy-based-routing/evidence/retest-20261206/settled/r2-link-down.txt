@@ -1,0 +1,5 @@
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface disable ether2[admin@gxySW1] > /interface disable ether2
+[admin@gxySW1] > 
+[admin@gxySW1] > 

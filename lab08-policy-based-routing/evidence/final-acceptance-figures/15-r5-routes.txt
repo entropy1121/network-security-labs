@@ -1,0 +1,15 @@
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC, o - OSPF; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS        GATEWAY         ROUTING-TABLE  DISTANCE
+0  As+ 0.0.0.0/0          6.0.0.1         main                  1
+1  As+ 0.0.0.0/0          5.0.0.1         main                  1
+  DAo  1.0.0.0/8          5.0.0.1%ether1  main                110
+  DAo  2.0.0.0/8          6.0.0.1%ether2  main                110
+  DAo  3.0.0.0/8          5.0.0.1%ether1  main                110
+  DAo  4.0.0.0/8          6.0.0.1%ether2  main                110
+  DAc  5.0.0.0/8          ether1          main                  0
+  DAc  6.0.0.0/8          ether2          main                  0
+  DAo+ 7.0.0.0/8          6.0.0.1%ether2  main                110
+  DAo+ 7.0.0.0/8          5.0.0.1%ether1  main                110
+  DAc  100.16.16.64/27    ether3          main                  0
+  DAc  202.100.199.16/28  ether4          main                  0

@@ -1,0 +1,20 @@
+/routing ospf interface-template add networks=176.16.0.0/16 area=backbone passive=y
+esdmin@gxySW1] > /routing ospf interface-template add networks=176.16.0.0/16 area=backbone passive=ye
+s
+expected end of command (line 1 column 82)
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf interface-template add networks=180.10.2.0/24 area=backbone passive=y
+esdmin@gxySW1] > /routing ospf interface-template add networks=180.10.2.0/24 area=backbone passive=ye
+s
+expected end of command (line 1 column 82)
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf interface-template print detail without-paging[admin@gxySW1] > /routing ospf interface-template print detail without-paging
+Flags: X - DISABLED, I - INACTIVE 
+ 0   area=backbone instance-id=0 networks=1.0.0.0/8 type=broadcast retransmit-interval=5s 
+     transmit-delay=1s hello-interval=10s dead-interval=40s priority=128 cost=1 
+
+ 1   area=backbone instance-id=0 networks=2.0.0.0/8 type=broadcast retransmit-interval=5s 
+     transmit-delay=1s hello-interval=10s dead-interval=40s priority=128 cost=1 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

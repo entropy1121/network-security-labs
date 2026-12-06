@@ -1,0 +1,24 @@
+ip 180.10.2.96/24 180.10.2.1
+Checking for duplicate address...
+VPCS : 180.10.2.96 255.255.255.0 gateway 180.10.2.1
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 180.10.2.96/24
+GATEWAY     : 180.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10082
+RHOST:PORT  : 127.0.0.1:10083
+MTU         : 1500
+
+VPCS> trace 202.100.199.18
+trace to 202.100.199.18, 8 hops max, press Ctrl+C to stop
+ 1   180.10.2.1   1.213 ms  0.475 ms  0.750 ms
+ 2   2.2.2.2   1.327 ms  0.696 ms  0.624 ms
+ 3   4.0.0.2   1.055 ms  0.916 ms  0.936 ms
+ 4   6.0.0.2   1.331 ms  1.219 ms  1.248 ms
+ 5   *202.100.199.18   1.525 ms (ICMP type:3, code:3, Destination port unreachable)
+
+VPCS> 

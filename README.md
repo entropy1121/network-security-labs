@@ -16,7 +16,7 @@
 | Lab 05 | IPv6 邻居发现协议（NDP） | 2026-11-22 | [查看实验](lab05-ipv6-nd/README.md) |
 | Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
 | Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
-| Lab 08 | Lab 08：策略路由（RouterOS 对照实验） | 2026-12-01 | [查看实验](lab08-policy-based-routing/README.md) |
+| Lab 08 | 策略路由 | 2026-12-06 | [查看实验](lab08-policy-based-routing/README.md) |
 <!-- LAB_INDEX_END -->
 
 ## 最新实验：Lab 07 — 基于路由器的 IPsec VPN

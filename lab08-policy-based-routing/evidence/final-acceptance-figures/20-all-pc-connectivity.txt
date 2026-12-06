@@ -1,0 +1,11 @@
+ICMP replies / sent (source -> destination)
+        PC1    PC2    PC3    PC4    PC5    PC6
+PC1     ---    3/3    3/3    3/3    3/3    3/3 
+PC2     3/3    ---    3/3    3/3    3/3    3/3 
+PC3     3/3    3/3    ---    3/3    3/3    3/3 
+PC4     3/3    3/3    3/3    ---    3/3    3/3 
+PC5     3/3    3/3    3/3    3/3    ---    3/3 
+PC6     3/3    3/3    3/3    3/3    3/3    --- 
+
+30 / 30 directed pairs PASS; 90 / 90 replies received.
+Raw sources: allpairs-PC1.bin ... allpairs-PC6.bin

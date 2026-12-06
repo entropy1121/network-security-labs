@@ -1,0 +1,81 @@
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /system resource print[admin@gxySW1] > /system resource print
+                   uptime: 2m36s                                                           
+                  version: 7.23.8 (long-term)                                              
+               build-time: 2026-10-08 09:46:16                                             
+         factory-software: 7.1                                                             
+              free-memory: 51.6MiB                                                         
+             total-memory: 256.0MiB                                                        
+                      cpu: QEMU                                                            
+                cpu-count: 1                                                               
+            cpu-frequency: 2419MHz                                                         
+                 cpu-load: 0%                                                              
+           free-hdd-space: 69.2MiB                                                         
+          total-hdd-space: 89.2MiB                                                         
+  write-sect-since-reboot: 480                                                             
+         write-sect-total: 480                                                             
+        architecture-name: x86_64                                                          
+               board-name: CHR QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996)
+                 platform: MikroTik                                                        
+[admin@gxySW1] > 
+[admin@gxySW1] > /interface print without-paging[admin@gxySW1] > /interface print without-paging
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAC-ADDRESS
+#    NAME    TYPE      ACTUAL-MTU  L2MTU  MAC-ADDRESS      
+0 R  ether1  ether           1500         0C:C8:AA:5B:00:00
+1 R  ether2  ether           1500         0C:C8:AA:5B:00:01
+2 RS ether3  ether           1500         0C:C8:AA:5B:00:02
+3 RS ether4  ether           1500         0C:C8:AA:5B:00:03
+4 R  lan     bridge          1500  65535  0C:C8:AA:5B:00:02
+5 R  lo      loopback       65536         00:00:00:00:00:00
+6 R  vlan10  vlan            1500  65531  0C:C8:AA:5B:00:02
+7 R  vlan20  vlan            1500  65531  0C:C8:AA:5B:00:02
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip firewall mangle print without-paging[admin@gxySW1] > /ip firewall mangle print without-paging
+Flags: X - DISABLED, I - INVALID; D - DYNAMIC 
+ 0    chain=prerouting action=mark-routing new-routing-mark=via-r1 passthrough=no dst-address=!180.10.2.0/24 src-address-list=vlan10-pbr in-interface=vlan10 
+
+ 1    chain=prerouting action=mark-routing new-routing-mark=odd passthrough=no dst-address=!176.16.0.0/16 src-address-list=odd in-interface=vlan20 
+
+ 2    chain=prerouting action=mark-routing new-routing-mark=even passthrough=no dst-address=!176.16.0.0/16 src-address-list=even in-interface=vlan20 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /ip route print without-paging[admin@gxySW1] > /ip route print without-paging
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC, o - OSPF; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS        GATEWAY         ROUTING-TABLE  DISTANCE
+  DAc  1.0.0.0/8          ether1          main                  0
+  DAc  2.0.0.0/8          ether2          main                  0
+  DAo  3.0.0.0/8          1.1.1.2%ether1  main                110
+  DAo  4.0.0.0/8          2.2.2.2%ether2  main                110
+  DAo  5.0.0.0/8          1.1.1.2%ether1  main                110
+  DAo  6.0.0.0/8          2.2.2.2%ether2  main                110
+  DAo+ 7.0.0.0/8          1.1.1.2%ether1  main                110
+  DAo+ 7.0.0.0/8          2.2.2.2%ether2  main                110
+0  As  100.16.16.64/27    1.1.1.2         main                  1
+  D o  100.16.16.64/27    1.1.1.2%ether1  main                110
+  D o  100.16.16.64/27    2.2.2.2%ether2  main                110
+  DAc  176.16.0.0/16      vlan10          main                  0
+  DAc  180.10.2.0/24      vlan20          main                  0
+1  As  202.100.199.16/28  2.2.2.2         main                  1
+  D o  202.100.199.16/28  1.1.1.2%ether1  main                110
+  D o  202.100.199.16/28  2.2.2.2%ether2  main                110
+2  As  0.0.0.0/0          1.1.1.2         via-r1                1
+3  As  0.0.0.0/0          1.1.1.2         odd                   1
+4   s  0.0.0.0/0          2.2.2.2         odd                   2
+5  As  0.0.0.0/0          2.2.2.2         even                  1
+6   s  0.0.0.0/0          1.1.1.2         even                  2
+
+[admin@gxySW1] > 
+[admin@gxySW1] > /routing ospf neighbor print without-paging[admin@gxySW1] > /routing ospf neighbor print without-paging
+Flags: V - VIRTUAL; D - DYNAMIC 
+ 0  D instance=lab area=backbone interface=ether1 address=1.1.1.2 priority=128 router-id=10.255.0.2 dr=1.1.1.2 bdr=1.1.1.1 state="Full" state-changes=5 
+      adjacency=50s timeout=35s 
+
+ 1  D instance=lab area=backbone interface=ether2 address=2.2.2.2 priority=128 router-id=10.255.0.3 dr=2.2.2.2 bdr=2.2.2.1 state="Full" state-changes=8 
+      adjacency=33s timeout=35s 
+
+[admin@gxySW1] > 
+[admin@gxySW1] > 

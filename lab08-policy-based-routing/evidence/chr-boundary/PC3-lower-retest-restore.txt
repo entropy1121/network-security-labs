@@ -1,0 +1,20 @@
+ip 180.10.2.65/24 180.10.2.1
+Checking for duplicate address...
+VPCS : 180.10.2.65 255.255.255.0 gateway 180.10.2.1
+
+VPCS> show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 180.10.2.65/24
+GATEWAY     : 180.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10082
+RHOST:PORT  : 127.0.0.1:10083
+MTU         : 1500
+
+VPCS> save
+Saving startup configuration to startup.vpc
+.  done
+
+VPCS> 
