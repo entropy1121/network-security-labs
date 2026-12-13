@@ -1,0 +1,15 @@
+﻿编号,平台,教师要求,操作,预期,实际,证据,状态
+09-01,CHR 等效,第6、13–19页，设备启动与三链路,启动 ASAv/R1–R3；四端 show version；ASA show interface ip brief；分别 ping 三台直连邻居,指定版本和 Console 正常，接口 up，三个直连邻居可达,四台 CHR 已启动并可进入 Console。FW 三条直连各 3/3。拓扑保存实际 GNS3 API 清单。,platform.json | 09-01-FW.txt | 09-01-R1.txt | 09-01-R2.txt | 09-01-R3.txt,PASS
+09-02,CHR 等效,第20–23页，ASA 静态路由,ASA show route；查询默认路由和 33.33.33.33/32；模拟链路内 ping 或抓包,默认经 R1，主机路由经 R3；转发观察与路由一致,活跃默认路由经 202.100.0.1，33.33.33.33/32 经 172.16.10.3，两目的各 3/3，链路抓包可核对。,09-02-FW.txt | 09-02-outside.pcap | 09-02-dmz.pcap,PASS
+09-03,CHR 等效,第24–26页，RIPv2 学习,两端启用 RIPv2；ASA show route；DMZ 抓包检查 RIP 更新,ASA 经 R3 学得 3.3.3.0/24；记录实际计时器与输出,7.23.8 初次拒绝 afi 参数，去除后 FW 从 R3 学到 3.3.3.0/24，并捕获 RIPv2 通告。,apply-03-rip-FW.txt | 09-03-retest-FW.txt | 09-03-rip-retest.pcap | 09-03-rip-retest-pcap.txt,PASS
+09-04,CHR 等效,第27–30页，OSPF,ASA show ospf neighbor 和 show route；R2 show ip ospf neighbor,邻居 Full，ASA 观察 R2 环回前缀；注明 Loopback 默认主机路由行为,双方 OSPF 邻居 Full，FW 经 192.168.10.2 学得 R2 环回 2.2.2.0/24。,09-04-FW.txt | 09-04-R2.txt,PASS
+09-05,CHR 等效,第31–34页，RIP 导入 OSPF,对照导入前后 R2 show ip route；验证 R2 → R3 环回并检查回程,R2 出现经 ASA 的 O E2 3.3.3.0/24；双向转发须有独立证据,R2 从无路线变为收到 3.3.3.0/24 OSPF E2；无回程 0/3，添加临时回程后 3/3。,09-05-retest-before-R2.txt | 09-05-retest-no-return-R2.txt | 09-05-retest-after-R2.txt | 09-05-traffic-retest.pcap,PASS
+09-06,CHR 等效,第35–38页，默认路由导入 RIP,对照 R3 show ip route 前后，记录被导入的其他静态前缀,R3 观察 R* 默认经 ASA，度量 5；概述的 R2 以详细步骤为准,R3 学得经 172.16.10.100 的 RIP 默认路由；PCAP 同时显示默认及 33.33.33.33/32，实际发送度量 1；撤去临时回程后 R2 到 R3 仍 3/3。原厂度量 5 未验收。,09-06-retest-before-R3.txt | 09-06-retest-after-R3.txt | 09-06-default-retest-pcap.txt | 09-06-retest-after-R2.txt,PASS
+09-07,CHR 等效,第13页，保存设备配置,逐台 write memory；核对 startup-config 内容,四台设备持久化配置可读,四台设备均生成可读取的 RSC 文件及文本导出。,09-07-retest-FW.txt | 09-07-retest-R1.txt | 09-07-retest-R2.txt | 09-07-retest-R3.txt,PASS
+09-01,ASA 原厂,第6、13–19页，设备启动与三链路,启动 ASAv/R1–R3；四端 show version；ASA show interface ip brief；分别 ping 三台直连邻居,指定版本和 Console 正常，接口 up，三个直连邻居可达,未运行原厂设备，保留历史状态。,待采集 09-01-console.txt / 09-01-topology.png,BLOCKED
+09-02,ASA 原厂,第20–23页，ASA 静态路由,ASA show route；查询默认路由和 33.33.33.33/32；模拟链路内 ping 或抓包,默认经 R1，主机路由经 R3；转发观察与路由一致,未运行原厂设备，保留历史状态。,待采集 09-02-asa-routes.txt / 09-02-forward.pcap,BLOCKED
+09-03,ASA 原厂,第24–26页，RIPv2 学习,两端启用 RIPv2；ASA show route；DMZ 抓包检查 RIP 更新,ASA 经 R3 学得 3.3.3.0/24；记录实际计时器与输出,未运行原厂设备，保留历史状态。,待采集 09-03-rip.txt / 09-03-dmz.pcap,BLOCKED
+09-04,ASA 原厂,第27–30页，OSPF,ASA show ospf neighbor 和 show route；R2 show ip ospf neighbor,邻居 Full，ASA 观察 R2 环回前缀；注明 Loopback 默认主机路由行为,未运行原厂设备，保留历史状态。,待采集 09-04-ospf.txt,BLOCKED
+09-05,ASA 原厂,第31–34页，RIP 导入 OSPF,对照导入前后 R2 show ip route；验证 R2 → R3 环回并检查回程,R2 出现经 ASA 的 O E2 3.3.3.0/24；双向转发须有独立证据,未运行原厂设备，保留历史状态。,待采集 09-05-redistribution.txt / 09-05-traffic.pcap,BLOCKED
+09-06,ASA 原厂,第35–38页，默认路由导入 RIP,对照 R3 show ip route 前后，记录被导入的其他静态前缀,R3 观察 R* 默认经 ASA，度量 5；概述的 R2 以详细步骤为准,未运行原厂设备，保留历史状态。,待采集 09-06-r3-default.txt,BLOCKED
+09-07,ASA 原厂,第13页，保存设备配置,逐台 write memory；核对 startup-config 内容,四台设备持久化配置可读,未运行原厂设备，保留历史状态。,待采集 09-07-save.txt,BLOCKED
