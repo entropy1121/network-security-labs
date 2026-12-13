@@ -1,6 +1,6 @@
 # 陈显毅（CXY）课堂实验归属与验收 · 2026-12-14
 
-当前 Lab09–11 的 CHR 实测与恢复路径见 [运行与证据索引](cxy-chr-phase2.md)。下表保留课程归属核查时的原厂状态。
+当前 Lab09–11 的 CHR 实测、正式报告与恢复路径见 [运行与证据索引](cxy-chr-phase2.md)。教师原件及脱敏交付位于 [CXY 课堂实验 Drive 目录](https://drive.google.com/drive/folders/1ZO3WwKYey8n7UHRa03OvCiu2Qm9-OenK)。
 
 ## Lab07 三处核对
 
@@ -20,8 +20,8 @@
 | Lab06 | IPv6 SLAAC。教师《课堂实验6》 | 地址自动配置和 RS/RA 有实测。CHR 高优先级选路与 Windows VMnet8 仍有差异。 |
 | Lab07 | IPsec VPN。教师《课堂实验7》，第 11 章 | 指定源 VPN 通信及 SA 有证据。独立抓包、外侧 ACL 负向对照和部分终端检查缺失。 |
 | Lab08 | PBR。教师《课堂实验8》，第 16 章 | 25 项通过、1 项失败。原回程失败记录保留，补充 OSPF 回程后的切换通过。 |
-| Lab09 | ASA 路由。教师《课堂实验9》，第 14 章 | 2 项准备通过，7 项设备验收阻塞。 |
-| Lab10 | ASA NAT/ACL。教师《课堂实验10》，第 15 章 | 2 项准备通过，8 项设备验收阻塞。 |
-| Lab11 | ASA 基本配置。教师《课堂实验11》，第 13 章 | 2 项准备通过，7 项设备验收阻塞。 |
+| Lab09 | ASA 路由。教师《课堂实验9》，第 14 章 | GNS3 + CHR 等效功能 7/7 PASS；ASA 原厂 7 项 BLOCKED。RIP 默认度量 CHR 实测 1，教师 ASA 要求 5。 [矩阵](../lab09-asa-routing/docs/final-acceptance.csv) |
+| Lab10 | ASA NAT/ACL。教师《课堂实验10》，第 15 章 | GNS3 + CHR 等效功能 8/8 PASS；ASA 原厂 8 项 BLOCKED。 [矩阵](../lab10-asa-nat-acl/docs/final-acceptance.csv) |
+| Lab11 | ASA 基本配置。教师《课堂实验11》，第 13 章 | GNS3 + CHR 等效功能 7/7 PASS；ASA 原厂 7 项 BLOCKED。 [矩阵](../lab11-asa-basic-configuration/docs/final-acceptance.csv) |
 
-Lab09–11 的工程、阶段配置和验收矩阵在准备提交 `9a8bc3f`。12 月 14 日查看既有配置目录的资源增量，仍未发现指定镜像或可用 IOL 授权，用户确认也没有可用资源。三项均无本轮设备实测，现有 GNS3 服务核验复用上次记录。恢复时需要获准在 GNS3 使用的 ASAv 9.17.1 QCOW2、IOL L3 15.7 镜像及本机授权。 [环境与验收入口](cxy-asa-labs.md) · [Cisco 参考镜像授权范围](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/)
+Lab09–11 的 RouterOS CHR 等效功能实测共 22/22 PASS，正式报告及逐项矩阵已归档至上述 Drive 目录。原厂 ASAv 9.17.1 与 IOL 15.7 的镜像及授权仍缺，原厂行为尚未验收，不以 CHR 结果代替。复测原厂路线需合法可用镜像及授权；本轮不重跑实验。 [环境与验收入口](cxy-asa-labs.md) · [Cisco 参考镜像授权范围](https://developer.cisco.com/docs/modeling-labs/vm-images-for-cml-labs/)

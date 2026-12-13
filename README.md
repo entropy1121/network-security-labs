@@ -28,7 +28,9 @@
 
 ### CXY Lab09–11 验收进度
 
-Lab09–11 的拓扑、分阶段配置与验收矩阵已准备，GNS3 2.2.61 的独立服务启动检查已通过。ASAv 9.17.1 和 Cisco IOL Router 15.7 的合法镜像及 IOL 授权条件缺失，设备运行、转发和策略验收均为 **BLOCKED**。见 [启动与验收说明](docs/cxy-asa-labs.md)。
+Lab09–11 在 GNS3 2.2.61 与 RouterOS CHR 7.23.8 上完成等效功能实测：Lab09 7/7、Lab10 8/8、Lab11 7/7，共 22 项 PASS。ASA 原厂对应的 22 项设备验收仍为 BLOCKED；离线配置准备另见[原厂记录](docs/cxy-asa-labs.md)。Lab09 的 CHR RIP 默认度量实测为 1，教师原件的 ASA 度量为 5。见[逐项实测证据](docs/cxy-chr-phase2.md)与[总任务索引](docs/cxy-lab-status.md)。
+
+报告、完整验收矩阵及脱敏证据保存在 [CXY 课堂实验 Drive 目录](https://drive.google.com/drive/folders/1ZO3WwKYey8n7UHRa03OvCiu2Qm9-OenK)。
 
 [CXY Lab01–11 编号、归属与验收状态](docs/cxy-lab-status.md)
 
