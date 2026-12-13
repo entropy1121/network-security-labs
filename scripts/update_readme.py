@@ -25,6 +25,9 @@ TITLES = {
     "lab04-multi-exit-vrrp": "多出口网关冗余与 VRRP 故障切换",
     "lab05-ipv6-nd": "IPv6 邻居发现协议（NDP）",
     "lab06-ipv6-slaac": "IPv6 无状态地址自动配置（SLAAC）",
+    "lab09-asa-routing": "ASA 路由配置",
+    "lab10-asa-nat-acl": "ASA NAT 与 ACL",
+    "lab11-asa-basic-configuration": "ASA 基本配置",
 }
 
 

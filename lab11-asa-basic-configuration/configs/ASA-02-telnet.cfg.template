@@ -1,0 +1,5 @@
+enable password {{TEMP_ENABLE_PASSWORD}}
+passwd {{TEMP_TELNET_PASSWORD}}
+username {{LAB_USERNAME}} password {{TEMP_LOCAL_PASSWORD}} privilege 15
+aaa authentication telnet console LOCAL
+telnet 192.168.10.2 255.255.255.255 inside

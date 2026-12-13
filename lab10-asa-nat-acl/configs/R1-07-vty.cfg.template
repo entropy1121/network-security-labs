@@ -1,0 +1,7 @@
+line vty 0 4
+ password {{TEMP_VTY_PASSWORD}}
+ login
+ transport input telnet
+ privilege level 15
+ exit
+enable password {{TEMP_ENABLE_PASSWORD}}
