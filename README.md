@@ -17,9 +17,9 @@
 | Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
 | Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
 | Lab 08 | Lab 08：策略路由 | 2026-12-06 | [查看实验](lab08-policy-based-routing/README.md) |
-| Lab 09 | ASA 路由配置 | — | [查看实验](lab09-asa-routing/README.md) |
-| Lab 10 | ASA NAT 与 ACL | — | [查看实验](lab10-asa-nat-acl/README.md) |
-| Lab 11 | ASA 基本配置 | — | [查看实验](lab11-asa-basic-configuration/README.md) |
+| Lab 09 | ASA 路由配置 | 2026-12-13 | [查看实验](lab09-asa-routing/README.md) |
+| Lab 10 | ASA NAT 与 ACL | 2026-12-13 | [查看实验](lab10-asa-nat-acl/README.md) |
+| Lab 11 | ASA 基本配置 | 2026-12-13 | [查看实验](lab11-asa-basic-configuration/README.md) |
 
 ## 最新实验：Lab 11 — ASA 基本配置
 
@@ -29,6 +29,8 @@
 ### CXY Lab09–11 验收进度
 
 Lab09–11 的拓扑、分阶段配置与验收矩阵已准备，GNS3 2.2.61 的独立服务启动检查已通过。ASAv 9.17.1 和 Cisco IOL Router 15.7 的合法镜像及 IOL 授权条件缺失，设备运行、转发和策略验收均为 **BLOCKED**。见 [启动与验收说明](docs/cxy-asa-labs.md)。
+
+[CXY Lab01–11 编号、归属与验收状态](docs/cxy-lab-status.md)
 
 ## 仓库组织方式
 
