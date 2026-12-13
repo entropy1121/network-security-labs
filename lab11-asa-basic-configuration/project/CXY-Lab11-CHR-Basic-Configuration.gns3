@@ -1,0 +1,338 @@
+{
+  "auto_close": true,
+  "auto_open": false,
+  "auto_start": false,
+  "drawing_grid_size": 25,
+  "grid_size": 75,
+  "name": "CXY-Lab11-CHR-Basic-Configuration",
+  "project_id": "2aeef7e3-708e-51a6-b8b1-c009ee2571e5",
+  "revision": 9,
+  "scene_height": 1000,
+  "scene_width": 1600,
+  "show_grid": false,
+  "show_interface_labels": true,
+  "show_layers": false,
+  "snap_to_grid": false,
+  "supplier": null,
+  "type": "topology",
+  "variables": null,
+  "version": "2.2.61",
+  "zoom": 100,
+  "topology": {
+    "computes": [],
+    "drawings": [],
+    "links": [
+      {
+        "link_id": "9024d4e7-377f-5c35-af41-dc3aaabf46d3",
+        "nodes": [
+          {
+            "node_id": "0bd58d78-582b-5664-83bb-6183fb783b73",
+            "adapter_number": 0,
+            "port_number": 0,
+            "label": {
+              "text": "ether1",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          },
+          {
+            "node_id": "f7446aa6-940f-5116-8013-0b383b545126",
+            "adapter_number": 0,
+            "port_number": 0,
+            "label": {
+              "text": "ether1",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          }
+        ],
+        "filters": {},
+        "link_style": {},
+        "suspend": false
+      },
+      {
+        "link_id": "f916dfb2-35bd-5f14-9fb7-ec13b052a998",
+        "nodes": [
+          {
+            "node_id": "0bd58d78-582b-5664-83bb-6183fb783b73",
+            "adapter_number": 1,
+            "port_number": 0,
+            "label": {
+              "text": "ether2",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          },
+          {
+            "node_id": "dd6d61a5-2a5d-5c90-a58d-1f9b54493ea7",
+            "adapter_number": 0,
+            "port_number": 0,
+            "label": {
+              "text": "ether1",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          }
+        ],
+        "filters": {},
+        "link_style": {},
+        "suspend": false
+      },
+      {
+        "link_id": "7e7bac48-14e1-513e-9c56-45f61aee10c4",
+        "nodes": [
+          {
+            "node_id": "0bd58d78-582b-5664-83bb-6183fb783b73",
+            "adapter_number": 2,
+            "port_number": 0,
+            "label": {
+              "text": "ether3",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          },
+          {
+            "node_id": "79193ace-b0ab-538e-b0ef-3ec7b384aff1",
+            "adapter_number": 0,
+            "port_number": 0,
+            "label": {
+              "text": "ether1",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          }
+        ],
+        "filters": {},
+        "link_style": {},
+        "suspend": false
+      },
+      {
+        "link_id": "23894ff8-8e08-5ca7-a36a-de0e5e160292",
+        "nodes": [
+          {
+            "node_id": "0bd58d78-582b-5664-83bb-6183fb783b73",
+            "adapter_number": 5,
+            "port_number": 0,
+            "label": {
+              "text": "ether6",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          },
+          {
+            "node_id": "04641069-d10b-54b7-b415-ead66e38a7a0",
+            "adapter_number": 0,
+            "port_number": 0,
+            "label": {
+              "text": "ether1",
+              "style": "font-family: Sans;font-size: 10.0;fill: #000000;"
+            }
+          }
+        ],
+        "filters": {},
+        "link_style": {},
+        "suspend": false
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "0bd58d78-582b-5664-83bb-6183fb783b73",
+        "compute_id": "local",
+        "name": "FW",
+        "node_type": "qemu",
+        "console": null,
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "custom_adapters": [],
+        "first_port_name": null,
+        "height": 59,
+        "width": 65,
+        "label": {
+          "rotation": 0,
+          "style": "font-family: Sans;font-size: 10.0;fill: #000000;",
+          "text": "FW",
+          "x": 3,
+          "y": -25
+        },
+        "locked": false,
+        "port_name_format": "ether{port1}",
+        "port_segment_size": 0,
+        "properties": {
+          "adapter_type": "e1000",
+          "adapters": 6,
+          "cpus": 1,
+          "ram": 256,
+          "hda_disk_image": "chr-7.23.8.qcow2",
+          "hda_disk_interface": "ide",
+          "linked_clone": true,
+          "platform": "x86_64",
+          "qemu_path": "/bin/qemu-system-x86_64",
+          "replicate_network_connection_state": true,
+          "mac_address": "02:00:0b:d5:8d:78"
+        },
+        "symbol": ":/symbols/router.svg",
+        "template_id": null,
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "node_id": "f7446aa6-940f-5116-8013-0b383b545126",
+        "compute_id": "local",
+        "name": "R1",
+        "node_type": "qemu",
+        "console": null,
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "custom_adapters": [],
+        "first_port_name": null,
+        "height": 59,
+        "width": 65,
+        "label": {
+          "rotation": 0,
+          "style": "font-family: Sans;font-size: 10.0;fill: #000000;",
+          "text": "R1",
+          "x": 3,
+          "y": -25
+        },
+        "locked": false,
+        "port_name_format": "ether{port1}",
+        "port_segment_size": 0,
+        "properties": {
+          "adapter_type": "e1000",
+          "adapters": 4,
+          "cpus": 1,
+          "ram": 256,
+          "hda_disk_image": "chr-7.23.8.qcow2",
+          "hda_disk_interface": "ide",
+          "linked_clone": true,
+          "platform": "x86_64",
+          "qemu_path": "/bin/qemu-system-x86_64",
+          "replicate_network_connection_state": true,
+          "mac_address": "02:00:f7:44:6a:a6"
+        },
+        "symbol": ":/symbols/router.svg",
+        "template_id": null,
+        "x": -370,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "node_id": "dd6d61a5-2a5d-5c90-a58d-1f9b54493ea7",
+        "compute_id": "local",
+        "name": "R2",
+        "node_type": "qemu",
+        "console": null,
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "custom_adapters": [],
+        "first_port_name": null,
+        "height": 59,
+        "width": 65,
+        "label": {
+          "rotation": 0,
+          "style": "font-family: Sans;font-size: 10.0;fill: #000000;",
+          "text": "R2",
+          "x": 3,
+          "y": -25
+        },
+        "locked": false,
+        "port_name_format": "ether{port1}",
+        "port_segment_size": 0,
+        "properties": {
+          "adapter_type": "e1000",
+          "adapters": 4,
+          "cpus": 1,
+          "ram": 256,
+          "hda_disk_image": "chr-7.23.8.qcow2",
+          "hda_disk_interface": "ide",
+          "linked_clone": true,
+          "platform": "x86_64",
+          "qemu_path": "/bin/qemu-system-x86_64",
+          "replicate_network_connection_state": true,
+          "mac_address": "02:00:dd:6d:61:a5"
+        },
+        "symbol": ":/symbols/router.svg",
+        "template_id": null,
+        "x": 370,
+        "y": 0,
+        "z": 1
+      },
+      {
+        "node_id": "79193ace-b0ab-538e-b0ef-3ec7b384aff1",
+        "compute_id": "local",
+        "name": "R3",
+        "node_type": "qemu",
+        "console": null,
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "custom_adapters": [],
+        "first_port_name": null,
+        "height": 59,
+        "width": 65,
+        "label": {
+          "rotation": 0,
+          "style": "font-family: Sans;font-size: 10.0;fill: #000000;",
+          "text": "R3",
+          "x": 3,
+          "y": -25
+        },
+        "locked": false,
+        "port_name_format": "ether{port1}",
+        "port_segment_size": 0,
+        "properties": {
+          "adapter_type": "e1000",
+          "adapters": 4,
+          "cpus": 1,
+          "ram": 256,
+          "hda_disk_image": "chr-7.23.8.qcow2",
+          "hda_disk_interface": "ide",
+          "linked_clone": true,
+          "platform": "x86_64",
+          "qemu_path": "/bin/qemu-system-x86_64",
+          "replicate_network_connection_state": true,
+          "mac_address": "02:00:79:19:3a:ce"
+        },
+        "symbol": ":/symbols/router.svg",
+        "template_id": null,
+        "x": 0,
+        "y": 230,
+        "z": 1
+      },
+      {
+        "node_id": "04641069-d10b-54b7-b415-ead66e38a7a0",
+        "compute_id": "local",
+        "name": "FTP",
+        "node_type": "qemu",
+        "console": null,
+        "console_type": "telnet",
+        "console_auto_start": false,
+        "custom_adapters": [],
+        "first_port_name": null,
+        "height": 59,
+        "width": 65,
+        "label": {
+          "rotation": 0,
+          "style": "font-family: Sans;font-size: 10.0;fill: #000000;",
+          "text": "FTP",
+          "x": 3,
+          "y": -25
+        },
+        "locked": false,
+        "port_name_format": "ether{port1}",
+        "port_segment_size": 0,
+        "properties": {
+          "adapter_type": "e1000",
+          "adapters": 4,
+          "cpus": 1,
+          "ram": 256,
+          "hda_disk_image": "chr-7.23.8.qcow2",
+          "hda_disk_interface": "ide",
+          "linked_clone": true,
+          "platform": "x86_64",
+          "qemu_path": "/bin/qemu-system-x86_64",
+          "replicate_network_connection_state": true,
+          "mac_address": "02:00:04:64:10:69"
+        },
+        "symbol": ":/symbols/router.svg",
+        "template_id": null,
+        "x": 280,
+        "y": -220,
+        "z": 1
+      }
+    ]
+  }
+}

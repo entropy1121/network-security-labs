@@ -1,0 +1,1 @@
+/ip firewall filter add chain=forward action=accept in-interface=outside out-interface=dmz protocol=icmp connection-nat-state=dstnat dst-address=172.16.2.22 place-before=[find where comment=cxy-zone-drop] comment=cxy-outside-icmp
