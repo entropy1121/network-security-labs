@@ -33,6 +33,9 @@ def build(source):
     offsets = {}
     for node in result['topology']['nodes']:
         name = node['name']
+        if node['node_type'] == 'ethernet_switch':
+            for port in node['properties']['ports_mapping']:
+                port['name'] = f'Ethernet{port["port_number"]}'
         if node['node_type'] != 'qemu':
             continue
         # Teacher Gi0/1 maps to CHR ether1. Edge E0/0 maps to ether1.

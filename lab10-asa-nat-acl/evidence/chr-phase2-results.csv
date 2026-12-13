@@ -1,0 +1,9 @@
+case,status,observed,evidence_filenames
+10-01,PASS,FW 三条直连各 3/3，五台 VPCS 地址和网关符合规划，均可访问本地网关。,platform.json | 10-01-FW.txt | 10-01-PC1.txt | 10-01-PC2.txt | 10-01-Server0.txt | 10-01-Server1.txt | 10-01-Server2.txt
+10-02,PASS,状态规则开启前 R1 到 R2 0/3，开启后 3/3，R2 反向主动发起仍 0/3。,10-02-before-R1.txt | 10-02-after-R1.txt | 10-02-after-R2.txt | 10-02-inside.pcap | 10-02-dmz.pcap
+10-03,PASS,PC1 和 Server0 到 Server2 均 3/3，双侧捕获显示两源共用 202.100.0.100，外侧直接访问私网不通。,10-03-traffic-PC1.txt | 10-03-traffic-Server0.txt | 10-03-traffic-Server2.txt | 10-03-inside-pcap.txt | 10-03-outside-pcap.txt | 10-03-state-FW.txt
+10-04,PASS,外侧到 202.100.0.222 从 0/3 变为 3/3，双向静态转换和外侧入站 ACL 均命中。,10-04-before-Server2.txt | 10-04-after-Server2.txt | 10-04-after-FW.txt | 10-04-outside.pcap | 10-04-dmz.pcap
+10-05,PASS,PC2 原经 202.100.0.100，后抓到保留源 192.168.1.110，Identity NAT 规则命中 3 次。R3 无回程路由，复测按预期超时。,10-05-before-pcap.txt | 10-05-after-pcap.txt | 10-05-after-PC2.txt | 10-05-after-R3.txt | 10-final-counters-FW.txt
+10-06,PASS,DMZ 到内部 ICMP 验证通过；R2 默认源的 Telnet 未建立，指定 172.16.2.1 后收到 R1 登录提示。,10-06-before-Server1.txt | 10-06-after-Server1.txt | 10-06-default-source-R2.txt | 10-06-selected-source-R2.txt | 10-06-policy-FW.txt | 10-06-dmz.pcap | 10-06-inside.pcap
+10-07,PASS,Server0 同区保留 3/3，DMZ 和外侧各从 3/3 变为 0/3。PC1 同目标仍各 3/3，拒绝规则累计 6 次。,10-07-before-Server0.txt | 10-07-after-Server0.txt | 10-07-after-PC1.txt | 10-final-counters-FW.txt
+10-08,PASS,R1 的临时 Telnet 已关闭。四台 CHR 导出配置，五台 VPCS 保存地址配置。,10-08-FW.txt | 10-08-R1.txt | 10-08-R2.txt | 10-08-R3.txt | 10-08-PC1.txt | 10-08-PC2.txt | 10-08-Server0.txt | 10-08-Server1.txt | 10-08-Server2.txt
