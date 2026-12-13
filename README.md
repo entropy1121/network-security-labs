@@ -17,13 +17,11 @@
 | Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
 | Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
 | Lab 08 | Lab 08：策略路由 | 2026-12-06 | [查看实验](lab08-policy-based-routing/README.md) |
+
+## 最新实验：Lab 08 — 策略路由
+
+查看 [Lab 08 实验记录](lab08-policy-based-routing/README.md)。
 <!-- LAB_INDEX_END -->
-
-## 最新实验：Lab 07 — 基于路由器的 IPsec VPN
-
-使用 Cisco Packet Tracer 9.0.1 验证 VLAN、EIGRP、RIPv2、IKEv1 和 ESP 隧道。记录双向 SA、SPI、加解密计数与 Simulation PDU；真实 PCAP 等未覆盖项如实列明。
-
-查看 [Lab 07 中文 README](lab07-ipsec-vpn/README.md)、[实验报告](lab07-ipsec-vpn/report/Lab07_IPsec_VPN_report_public.pdf) 和 [验收矩阵](lab07-ipsec-vpn/docs/acceptance_matrix.csv)。
 
 ## 仓库组织方式
 
@@ -51,7 +49,7 @@ git pull --ff-only origin main
 
 本仓库提供 [安全同步脚本](scripts/sync-repo.sh) 与 [同步使用说明](docs/github-sync.md)：只同步已明确暂存、提交的文件，不会自动把本地抓包、个人文件或未知新文件上传到公开仓库。
 
-**自动更新机制：** 提交到 `main` 后，[GitHub Actions](.github/workflows/update-readme.yml) 会执行 [目录生成脚本](scripts/update_readme.py)，发现实验目录有增减时自动更新本页索引。它无法直接读取本地 Windows/WSL 尚未推送的文件，因此本地内容仍须先通过 Git 提交和推送。
+**自动更新机制：** 提交到 `main` 后，[GitHub Actions](.github/workflows/update-readme.yml) 会运行 [目录生成脚本](scripts/update_readme.py)。实验表格和「最新实验」由同一份目录清单生成，「最新实验」取已纳入仓库的最大实验编号。
 
 ## 使用范围
 

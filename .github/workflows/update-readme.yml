@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'lab*/**'
+      - 'README.md'
       - 'scripts/update_readme.py'
       - '.github/workflows/update-readme.yml'
   workflow_dispatch:
