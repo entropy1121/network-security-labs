@@ -1,6 +1,6 @@
 # CXY Lab09–11 · CHR 工程建设检查点
 
-阶段一已保存三个独立 GNS3 工程、分阶段配置及验收用例。三个项目共享原 Lab08 的 RouterOS CHR 7.23.8 基础镜像、QEMU、GNS3 2.2.61、VPCS 和 Python 标准库。Lab11 的 FTP 端点也使用 CHR，无需新增服务软件。当前用例均为 **未运行**。原厂 ASAv、IOL 路线及其原有验收矩阵见[原厂路线](cxy-asa-labs.md)。
+阶段一已保存三个独立 GNS3 工程、分阶段配置及验收用例。三个项目共享原 Lab08 的 RouterOS CHR 7.23.8 基础镜像、QEMU、GNS3 2.2.61、VPCS 和 Python 标准库。Lab11 的 FTP 端点也使用 CHR，无需新增服务软件。第二阶段观测见[运行与证据索引](cxy-chr-phase2.md)。原厂 ASAv、IOL 的验收矩阵见[原厂路线](cxy-asa-labs.md)。
 
 | 教师原件 | 独立工程 | 第二阶段入口 |
 | --- | --- | --- |

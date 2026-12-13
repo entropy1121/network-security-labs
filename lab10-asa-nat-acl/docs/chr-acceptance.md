@@ -1,6 +1,6 @@
 # Lab10 · NAT 和 ACL CHR 验收用例
 
-当前全部 **未运行**。原件第 15 章第 6–67 页。见[共享入口](../../docs/cxy-chr-phase1.md)。FW 的 inside、DMZ、outside 分别经 R1、R2、R3 连接 192.168.1.0/24、172.16.2.0/24 和 123.123.123.0/24。端口和地址在 project/topology.json，五台 VPCS 复用 configs/*.vpc。PC2 采用地址表、截图和 Identity NAT 指令一致的 192.168.1.110。
+本页记录用例设计，[实际结果](../evidence/chr-phase2-results.csv)另存。原件第 15 章第 6–67 页。见[共享入口](../../docs/cxy-chr-phase1.md)。FW 的 inside、DMZ、outside 分别经 R1、R2、R3 连接 192.168.1.0/24、172.16.2.0/24 和 123.123.123.0/24。端口和地址在 project/topology.json，五台 VPCS 复用 configs/*.vpc。PC2 采用地址表、截图和 Identity NAT 指令一致的 192.168.1.110。
 
 | 用例 | 阶段 | 操作与预期判据 | 第二阶段证据 |
 | --- | --- | --- | --- |

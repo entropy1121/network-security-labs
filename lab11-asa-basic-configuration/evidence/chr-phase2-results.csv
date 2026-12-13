@@ -1,0 +1,8 @@
+case,status,observed,evidence_filenames
+11-01,PASS,四台主实验设备均可进入串口，FW 三条直连各 3/3，接口和三域方向规则已核对。拓扑保存为 GNS3 API 清单。,platform.json | 11-01-FW.txt | 11-01-R1.txt | 11-01-R2.txt | 11-01-R3.txt
+11-02,PASS,设备记录 fw.cxy.cn、Asia/Shanghai 时区和内存日志。DMZ 主动到 inside 的 ICMP 拒绝日志有日期和时间。,11-02-FW.txt | 11-02-probe-R3.txt
+11-03,PASS,FW 账户日志确认 R2 的 192.168.10.2 实际通过 Telnet 登录，R3 的 SYN 由 FW 拒绝。旧内层交互串口未正常返回，保留作故障证据。,11-03-inside-R2.txt | 11-03-dmz-R3.txt | 11-03-fw-FW.txt
+11-04,PASS,R2 从本机 Console 经 SSH 登录 FW 并读取设备身份，账户日志确认来源。FW 日志证实 R2 Telnet 和 R3 SSH 均被拒绝。,11-04-retest-ssh-R2.txt | 11-04-retest-identity-R2.txt | 11-04-retest-telnet-R2.txt | 11-04-retest-dmz-R3.txt | 11-04-retest-fw-FW.txt
+11-05,PASS,R2 到 R1 和 R3 分别从 0/3 变为 3/3，R1 反向主动访问 R2 仍为 0/3。两侧抓包及 FW 策略计数留存。,11-05-retest-before-R2.txt | 11-05-retest-after-R2.txt | 11-05-retest-after-R1.txt | 11-05-retest-outside.pcap | 11-05-retest-dmz.pcap | 11-05-retest-fw-FW.txt
+11-06,PASS,GNS3 电源重启前导出配置；FW uptime 从 4m27s 降为 9s。重启后 SSH 登录、Telnet 拒绝、状态 ICMP 和反向拒绝均复测。,11-06-retest-before-FW.txt | 11-06-retest-after-FW.txt | 11-06-retest-after-R1.txt | 11-06-retest-after-R2.txt | 11-06-retest-ssh-R2.txt | 11-06-retest-fw-FW.txt
+11-07,PASS,FW 实际将导出配置推送至独立 FTP 对端；两端文件均 2713 字节，分段读回的原始字节 SHA-256 一致。接收端 FTP 已关闭，实验账号已清理。,11-07-upload-FW.txt | 11-07-received-FW.txt | 11-07-received-FTP.txt | 11-07-byte-retest-FW.txt | 11-07-byte-retest-FTP.txt | 11-07-export-sha256.json | 11-07-cleanup-FTP.txt
