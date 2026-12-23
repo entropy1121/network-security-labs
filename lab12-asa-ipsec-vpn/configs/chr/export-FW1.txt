@@ -1,0 +1,27 @@
+/export hide-sensitive
+# 2026-12-23 14:10:02 by RouterOS 7.23.8
+#
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+/ip ipsec profile
+add dh-group=modp2048 enc-algorithm=aes-128 name=lab12
+/ip ipsec peer
+add address=202.2.2.2/32 local-address=202.1.1.100 name=lab12 profile=lab12
+/ip ipsec proposal
+add enc-algorithms=aes-128-cbc name=lab12 pfs-group=none
+/ip address
+add address=202.1.1.100/24 interface=ether1 network=202.1.1.0
+add address=192.168.1.100/24 interface=ether2 network=192.168.1.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip ipsec identity
+add peer=lab12
+/ip ipsec policy
+add dst-address=192.168.241.0/24 peer=lab12 proposal=lab12 src-address=192.168.1.0/24 tunnel=yes
+/ip route
+add dst-address=0.0.0.0/0 gateway=202.1.1.1
+[admin@CHR] >
+[admin@CHR] >

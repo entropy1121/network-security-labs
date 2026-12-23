@@ -1,0 +1,17 @@
+/export hide-sensitive
+# 2026-12-23 14:10:04 by RouterOS 7.23.8
+#
+/interface ethernet
+set [ find default-name=ether1 ] disable-running-check=no
+set [ find default-name=ether2 ] disable-running-check=no
+set [ find default-name=ether3 ] disable-running-check=no
+set [ find default-name=ether4 ] disable-running-check=no
+/ip address
+add address=172.16.2.2/24 interface=ether1 network=172.16.2.0
+add address=192.168.241.136/24 interface=ether2 network=192.168.241.0
+/ip dhcp-client
+add interface=ether1 name=client1
+/ip route
+add dst-address=192.168.1.0/24 gateway=172.16.2.1
+[admin@CHR] >
+[admin@CHR] >
