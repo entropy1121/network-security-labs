@@ -1,0 +1,2 @@
+/ip firewall filter add chain=forward action=accept in-interface=dmz out-interface=inside protocol=icmp src-address=172.16.2.0/24 dst-address=192.168.1.0/24 place-before=[find where comment=cxy-zone-drop] comment=cxy-dmz-icmp
+/ip firewall filter add chain=forward action=accept in-interface=dmz out-interface=inside protocol=tcp dst-port=23 src-address=172.16.2.0/24 dst-address=192.168.1.0/24 place-before=[find where comment=cxy-zone-drop] comment=cxy-dmz-telnet

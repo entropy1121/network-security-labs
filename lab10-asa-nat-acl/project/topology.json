@@ -1,0 +1,22 @@
+{
+  "lab": "CXY-Lab10-ASA-NAT-ACL",
+  "devices": {
+    "ASA": {"type": "asav", "position": [100, 0], "addresses": {"Gi0/1": "192.168.100.100/24", "Gi0/2": "172.16.100.100/24", "Gi0/3": "202.100.0.100/24"}},
+    "R1": {"type": "iol", "position": [-130, 0], "addresses": {"E0/0": "192.168.100.1/24", "E0/1": "192.168.1.1/24"}},
+    "R2": {"type": "iol", "position": [100, 240], "addresses": {"E0/0": "172.16.100.2/24", "E0/1": "172.16.2.1/24"}},
+    "R3": {"type": "iol", "position": [380, 0], "addresses": {"E0/0": "202.100.0.3/24", "E0/1": "123.123.123.123/24"}},
+    "Switch1": {"type": "switch", "position": [-360, 0]},
+    "Switch2": {"type": "switch", "position": [-155, 240]},
+    "PC1": {"type": "host", "position": [-570, 65], "addresses": {"E0": "192.168.1.11/24"}},
+    "PC2": {"type": "host", "position": [-505, -95], "addresses": {"E0": "192.168.1.110/24"}},
+    "Server0": {"type": "host", "position": [-570, -65], "addresses": {"E0": "192.168.1.88/24"}},
+    "Server1": {"type": "host", "position": [-370, 240], "addresses": {"E0": "172.16.2.22/24"}},
+    "Server2": {"type": "host", "position": [380, 240], "addresses": {"E0": "123.123.123.111/24"}}
+  },
+  "links": [
+    ["ASA:Gi0/1", "R1:E0/0"], ["ASA:Gi0/2", "R2:E0/0"], ["ASA:Gi0/3", "R3:E0/0"],
+    ["R1:E0/1", "Switch1:E0"], ["Switch1:E1", "PC1:E0"], ["Switch1:E2", "Server0:E0"], ["Switch1:E3", "PC2:E0"],
+    ["R2:E0/1", "Switch2:E0"], ["Switch2:E1", "Server1:E0"], ["R3:E0/1", "Server2:E0"]
+  ],
+  "unbound_cloud": {"endpoint": "ASA:Gi0/4", "teacher_reference": "图15-1、表15-1", "reason": "图中 FTP Cloud 使用虚线，地址表未给 Gi0/4 地址，§15.2.3 的 NAT/ACL 验证不使用此连接。"}
+}

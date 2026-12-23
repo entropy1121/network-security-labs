@@ -1,0 +1,8 @@
+case,status,observed,evidence_filenames
+09-01,PASS,四台 CHR 已启动并可进入 Console。FW 三条直连各 3/3。拓扑保存实际 GNS3 API 清单。,platform.json | 09-01-FW.txt | 09-01-R1.txt | 09-01-R2.txt | 09-01-R3.txt
+09-02,PASS,活跃默认路由经 202.100.0.1，33.33.33.33/32 经 172.16.10.3，两目的各 3/3，链路抓包可核对。,09-02-FW.txt | 09-02-outside.pcap | 09-02-dmz.pcap
+09-03,PASS,7.23.8 初次拒绝 afi 参数，去除后 FW 从 R3 学到 3.3.3.0/24，并捕获 RIPv2 通告。,apply-03-rip-FW.txt | 09-03-retest-FW.txt | 09-03-rip-retest.pcap | 09-03-rip-retest-pcap.txt
+09-04,PASS,双方 OSPF 邻居 Full，FW 经 192.168.10.2 学得 R2 环回 2.2.2.0/24。,09-04-FW.txt | 09-04-R2.txt
+09-05,PASS,R2 从无路线变为收到 3.3.3.0/24 OSPF E2；无回程 0/3，添加临时回程后 3/3。,09-05-retest-before-R2.txt | 09-05-retest-no-return-R2.txt | 09-05-retest-after-R2.txt | 09-05-traffic-retest.pcap
+09-06,PASS,R3 学得经 172.16.10.100 的 RIP 默认路由；PCAP 同时显示默认及 33.33.33.33/32，实际发送度量 1；撤去临时回程后 R2 到 R3 仍 3/3。原厂度量 5 未验收。,09-06-retest-before-R3.txt | 09-06-retest-after-R3.txt | 09-06-default-retest-pcap.txt | 09-06-retest-after-R2.txt
+09-07,PASS,四台设备均生成可读取的 RSC 文件及文本导出。,09-07-retest-FW.txt | 09-07-retest-R1.txt | 09-07-retest-R2.txt | 09-07-retest-R3.txt

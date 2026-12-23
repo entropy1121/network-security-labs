@@ -17,10 +17,14 @@
 | Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
 | Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
 | Lab 08 | Lab 08：策略路由 | 2026-12-06 | [查看实验](lab08-policy-based-routing/README.md) |
+| Lab 09 | Lab 09：ASA 防火墙的路由配置 | 2026-12-24 | [查看实验](lab09-asa-routing/README.md) |
+| Lab 10 | Lab 10：ASA 防火墙的 NAT 和 ACL 配置 | 2026-12-24 | [查看实验](lab10-asa-nat-acl/README.md) |
+| Lab 11 | Lab 11：ASA 防火墙的基本配置 | 2026-12-24 | [查看实验](lab11-asa-basic-configuration/README.md) |
+| Lab 12 | Lab 12：基于 ASA 防火墙的 IPsec VPN 配置 | 2026-12-24 | [查看实验](lab12-asa-ipsec-vpn/README.md) |
 
-## 最新实验：Lab 08 — 策略路由
+## 最新实验：Lab 12 — 基于 ASA 防火墙的 IPsec VPN 配置
 
-查看 [Lab 08 实验记录](lab08-policy-based-routing/README.md)。
+查看 [Lab 12 实验记录](lab12-asa-ipsec-vpn/README.md)。
 <!-- LAB_INDEX_END -->
 
 ## 仓库组织方式
