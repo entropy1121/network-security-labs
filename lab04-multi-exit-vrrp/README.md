@@ -1,4 +1,6 @@
-# 课堂实验四：多出口网关冗余与 VRRP 故障切换
+# Lab 04 · 多出口网关冗余与 VRRP
+
+[课程实验总览](../README.md) · [实验记录](docs/verification.md) · [代码与配置](scripts/) · [验证记录](docs/verification.md)
 
 **实验日期：**2026-10-26  
 **实验环境：**Windows 11、WSL2 Ubuntu 24.04、Linux Network Namespace、802.1Q Linux Bridge、Keepalived 2.2.8

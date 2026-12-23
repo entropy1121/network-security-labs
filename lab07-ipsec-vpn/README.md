@@ -1,4 +1,6 @@
-# 基于路由器的 IPsec VPN
+# Lab 07 · 基于路由器的 IPsec VPN
+
+[课程实验总览](../README.md) · [实验报告（PDF）](report/Lab07_IPsec_VPN_report_public.pdf) · [代码与配置](configs/) · [验证记录](docs/acceptance_matrix.csv)
 
 使用 Cisco Packet Tracer 9.0.1 构建四台 2811 路由器、2960 交换机和两台终端，复现 VLAN、动态路由、IKEv1 与站点间 ESP 隧道。原 GNS3 布线方案因缺少兼容授权 IOS 镜像未运行；本次结果来自 Packet Tracer 模拟环境。
 

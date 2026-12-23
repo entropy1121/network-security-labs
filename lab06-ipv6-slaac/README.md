@@ -1,4 +1,6 @@
-# 课堂实验六：IPv6 无状态地址自动配置（SLAAC）
+# Lab 06 · IPv6 无状态地址自动配置（SLAAC）
+
+[课程实验总览](../README.md) · [实验记录](docs/final-handoff-2026-11-22.md) · [代码与配置](scripts/) · [验证记录](docs/verification.md)
 
 **实验日期：**2026-11-22  
 **主要环境：**Windows 11、WSL2 Ubuntu 24.04、GNS3 2.2.61、MikroTik CHR、VPCS、Wireshark / tcpdump

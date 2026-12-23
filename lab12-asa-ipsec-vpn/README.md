@@ -1,4 +1,6 @@
-# Lab 12：基于 ASA 防火墙的 IPsec VPN 配置
+# Lab 12 · 基于 ASA 防火墙的 IPsec VPN
+
+[课程实验总览](../README.md) · [实验报告（Word）](report/297高小雅_课堂实验12报告.docx) · [代码与配置](configs/chr/) · [验证记录](evidence/results.md)
 
 ## 实验环境与拓扑
 
@@ -16,7 +18,7 @@ R2 --- SW2
 SW2 --- PC2
 ```
 
-以上为根据修订报告的实际连接关系生成的示意图，不是 GNS3 实景截图。
+拓扑示意图；[GNS3 实际拓扑截图](evidence/gns3-topology.png)。
 
 | 设备 | 实际接口与 IP |
 |---|---|
@@ -53,9 +55,7 @@ SW2 --- PC2
 
 - [关键配置摘录（脱敏）](configs/chr/config-excerpt.md)
 - [实测证据摘录](evidence/results.md)
+- [设备配置导出](configs/chr/)
+- [GNS3 工程拓扑](project/CXY-Lab12-CHR-IPsec.gns3)
 
-本页为最新 Word 修订稿中可公开内容的整理。原始 GNS3 工程、PCAP 和完整控制台记录尚未上传；密钥及内部课件不发布。
-
-## Word 实验报告
-
-- [297高小雅课堂实验报告](report/297高小雅_课堂实验12报告.docx)
+公开工程仅含拓扑，不含虚拟磁盘。原始 PCAP 和完整控制台记录保存在本地；密钥及内部课件不发布。

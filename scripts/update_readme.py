@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """根据仓库内的实验目录维护根 README 中的实验索引。
 
-在同一个标记区生成目录和最新实验；使用 Python 标准库。
+在标记区维护课程作业索引及资料入口；使用 Python 标准库。
 GitHub Actions 可以在 push 后调用此脚本，不依赖外部 API。
 """
 
@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,37 +17,92 @@ START = "<!-- LAB_INDEX_START -->"
 END = "<!-- LAB_INDEX_END -->"
 LAB_DIRECTORY = re.compile(r"lab(\d{2,})-[a-z0-9-]+")
 
-TITLES = {
-    "lab01-acl-filtering": "ACL 访问控制与包过滤",
-    "lab02-mac-security": "MAC 地址学习与端口安全",
-    "lab03-mac-flooding": "MAC 泛洪与二层端口防御",
-    "lab04-multi-exit-vrrp": "多出口网关冗余与 VRRP 故障切换",
-    "lab05-ipv6-nd": "IPv6 邻居发现协议（NDP）",
-    "lab06-ipv6-slaac": "IPv6 无状态地址自动配置（SLAAC）",
+LABS = {
+    "lab01-acl-filtering": [
+        "ACL 访问控制与包过滤",
+        "report/Lab2_ACL_Report.docx",
+        "configs/",
+        "docs/verification.md",
+        "三项过滤规则已验证；HTTP/FTP 使用端口探测"
+    ],
+    "lab02-mac-security": [
+        "MAC 地址学习与端口安全",
+        "report/297高小雅_课堂实验二重制版.docx",
+        "configs/",
+        "results/observations.csv",
+        "MAC 学习、源地址过滤及防护对照"
+    ],
+    "lab03-mac-flooding": [
+        "MAC 泛洪与二层端口防御",
+        "docs/Lab03_MAC_Flooding_Report.docx",
+        "configs/",
+        "docs/observations.txt",
+        "多源学习与防护通过；未验证 CAM 耗尽"
+    ],
+    "lab04-multi-exit-vrrp": [
+        "多出口网关冗余与 VRRP",
+        "docs/verification.md",
+        "scripts/",
+        "docs/verification.md",
+        "Linux VRRP 切换与恢复；未测精确收敛时间"
+    ],
+    "lab05-ipv6-nd": [
+        "IPv6 邻居发现协议（NDP）",
+        "docs/report-public.md",
+        "gns3/scripts/",
+        "docs/verification-2026-11-08.md",
+        "NDP、Trunk、DAD 等；部分原厂转发及安全测试未通过或未确认"
+    ],
+    "lab06-ipv6-slaac": [
+        "IPv6 无状态地址自动配置（SLAAC）",
+        "docs/final-handoff-2026-11-22.md",
+        "scripts/",
+        "docs/verification.md",
+        "SLAAC、RS/RA 已验证；Windows 接收与优先级存在差异"
+    ],
+    "lab07-ipsec-vpn": [
+        "基于路由器的 IPsec VPN",
+        "report/Lab07_IPsec_VPN_report_public.pdf",
+        "configs/",
+        "docs/acceptance_matrix.csv",
+        "Packet Tracer 隧道与 SA 已验证；部分测试缺失"
+    ],
+    "lab08-policy-based-routing": [
+        "策略路由（PBR）",
+        "report/Lab08_policy_routing_public.docx",
+        "configs/",
+        "docs/final-acceptance.md",
+        "分流与故障切换复测；保留原回程失败记录"
+    ],
+    "lab09-asa-routing": [
+        "ASA 防火墙的路由配置",
+        "report/297高小雅_课堂实验09报告.docx",
+        "configs/chr/",
+        "docs/final-acceptance.csv",
+        "CHR 等效验证 7/7；原厂未实测"
+    ],
+    "lab10-asa-nat-acl": [
+        "ASA 防火墙的 NAT 和 ACL 配置",
+        "report/297高小雅_课堂实验10报告.docx",
+        "configs/chr/",
+        "docs/final-acceptance.csv",
+        "CHR 等效验证 8/8；TCP/UDP 端口复用未独立验证"
+    ],
+    "lab11-asa-basic-configuration": [
+        "ASA 防火墙的基本配置",
+        "report/297高小雅_课堂实验11报告.docx",
+        "configs/chr/",
+        "docs/final-acceptance.csv",
+        "CHR 等效验证 7/7；原厂未实测"
+    ],
+    "lab12-asa-ipsec-vpn": [
+        "基于 ASA 防火墙的 IPsec VPN",
+        "report/297高小雅_课堂实验12报告.docx",
+        "configs/chr/",
+        "evidence/results.md",
+        "CHR VPN 与 ESP 已验证；浏览器登录、互联网及 DNS 未验证"
+    ]
 }
-
-
-def latest_change(path: Path) -> str:
-    """从该目录的 Git 历史获取最近一次提交的日期，而非推测实验完成日期。"""
-    run = subprocess.run(
-        ["git", "log", "-1", "--format=%cs", "--", path.name],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return run.stdout.strip() if run.returncode == 0 and run.stdout.strip() else "—"
-
-
-def display_title(path: Path) -> str:
-    if path.name in TITLES:
-        return TITLES[path.name]
-    readme = path / "README.md"
-    if readme.is_file():
-        for line in readme.read_text(encoding="utf-8").splitlines():
-            if line.startswith("# "):
-                return line[2:].strip().replace("|", "\\|")
-    return path.name
 
 
 def make_index() -> str:
@@ -59,20 +113,22 @@ def make_index() -> str:
             labs.append((int(match.group(1)), path))
     labs.sort()
     rows = [
-        "| 实验 | 主题 | 最近提交 | 详细说明 |",
-        "|---|---|---|---|",
+        "| 实验 | 主题 | 报告 / 小结 | 实验材料 | 验证进度 |",
+        "|---|---|---|---|---|",
     ]
     for number, lab in labs:
-        link = f"{lab.name}/README.md" if (lab / "README.md").is_file() else lab.name
-        rows.append(
-            f"| Lab {number:02d} | {display_title(lab)} | "
-            f"{latest_change(lab)} | [查看实验]({link}) |"
-        )
-    if labs:
-        number, lab = labs[-1]
-        title = re.sub(r"^Lab\s*\d+\s*[:：—–-]\s*", "", display_title(lab), flags=re.IGNORECASE)
-        link = f"{lab.name}/README.md" if (lab / "README.md").is_file() else lab.name
-        rows.extend(["", f"## 最新实验：Lab {number:02d} — {title}", "", f"查看 [Lab {number:02d} 实验记录]({link})。"])
+        prefix = lab.name
+        readme = lab / "README.md"
+        entry = f"{prefix}/README.md" if readme.is_file() else prefix
+        if prefix not in LABS:
+            rows.append(f"| {number:02d} | [{prefix}]({entry}) | — | — | 待整理 |")
+            continue
+        title, report, config, evidence, status = LABS[prefix]
+        kind = "Word" if report.endswith(".docx") else "PDF" if report.endswith(".pdf") else "在线记录"
+        report_link = f"[{kind}]({prefix}/{report})" if (lab / report).is_file() else "—"
+        config_link = f"[代码/配置]({prefix}/{config})" if (lab / config).exists() else "—"
+        evidence_link = f"[记录]({prefix}/{evidence})" if (lab / evidence).is_file() else "—"
+        rows.append(f"| {number:02d} | [{title}]({entry}) | {report_link} | {config_link} · {evidence_link} | {status} |")
     return "\n".join(rows)
 
 

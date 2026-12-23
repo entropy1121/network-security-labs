@@ -1,4 +1,6 @@
-# 课堂实验五：IPv6 邻居发现协议（NDP）
+# Lab 05 · IPv6 邻居发现协议（NDP）
+
+[课程实验总览](../README.md) · [实验记录](docs/report-public.md) · [代码与配置](gns3/scripts/) · [验证记录](docs/verification-2026-11-08.md)
 
 **最后核对：**2026-11-08  
 **实验环境：**GNS3 2.2.61、VPCS 与隔离的 Linux Network Namespace；另保留 Huawei CE12800 测试记录。

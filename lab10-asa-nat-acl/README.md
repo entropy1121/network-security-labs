@@ -1,6 +1,8 @@
-# Lab 10：ASA 防火墙的 NAT 和 ACL 配置
+# Lab 10 · ASA 防火墙的 NAT 和 ACL 配置
 
-本实验使用 GNS3 2.2.61、RouterOS CHR 7.23.8、QEMU/KVM 等效实现课程要求。Cisco ASA/IOL 原厂命令与行为未实测。
+[课程实验总览](../README.md) · [实验报告（Word）](report/297高小雅_课堂实验10报告.docx) · [代码与配置](configs/chr/) · [验证记录](docs/final-acceptance.csv)
+
+本实验使用 GNS3 2.2.61、RouterOS CHR 7.23.8、QEMU/KVM 进行等效实验，未在 Cisco ASA/IOL 原厂设备上验证。
 
 ## 实验结果与验证范围
 
@@ -27,8 +29,4 @@
 - [实验记录图](evidence/report-figures/)
 - [CHR 验收说明](docs/chr-acceptance.md)
 
-本页根据现有实测资料与最新 Word 修订稿整理。原始证据中的记录图为保存记录截图，不冒充实时控制台截图。本页不将历史报告称为最终版。
-
-## Word 实验报告
-
-- [297高小雅课堂实验报告](report/297高小雅_课堂实验10报告.docx)
+实验记录图取自保存的实测输出，非实时控制台截图。

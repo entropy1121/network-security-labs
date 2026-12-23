@@ -1,4 +1,6 @@
-# Lab 08：策略路由
+# Lab 08 · 策略路由（PBR）
+
+[课程实验总览](../README.md) · [实验报告（Word）](report/Lab08_policy_routing_public.docx) · [代码与配置](configs/) · [验证记录](docs/final-acceptance.md)
 
 在 GNS3 2.2.61、RouterOS CHR 7.23.8 与 VPCS 中完成 14 节点、15 链路隔离实验。通过地址列表、路由标记和独立路由表，实现指定源地址出口选择、奇偶分流、内网直连、策略撤销对照及双出口故障切换。
 

@@ -1,6 +1,8 @@
-# GNS3 ACL 包过滤实验
+# Lab 01 · ACL 访问控制与包过滤
 
-高小雅 · 20243001297 · 2026 年 10 月 17 日
+[课程实验总览](../README.md) · [实验报告（Word）](report/Lab2_ACL_Report.docx) · [代码与配置](configs/) · [验证记录](docs/verification.md)
+
+实验日期：2026-10-17
 
 本项目记录网络安全课程中三项访问控制策略的设计、实现和验证。实验运行于 Windows 11 + WSL2 Ubuntu + GNS3 + QEMU/KVM 环境，使用 MikroTik CHR 承担 R1 的路由与过滤角色，华为 CE12800 作为 R2、R3，VPCS 作为 PC1。
 

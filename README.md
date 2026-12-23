@@ -1,60 +1,45 @@
-# 网络安全课程实验仓库
+# 网络安全 · 课堂实验
 
-本仓库整理网络安全课程中使用 **GNS3、MikroTik RouterOS（CHR）、VPCS、WSL2 Ubuntu 和 Linux Network Namespace** 完成的实验，包括网络拓扑、配置脚本、验证记录、协议分析以及排障过程。每个实验单独归档，便于查看、复现和提交课程材料。
+2026 年秋季学期｜课程实验记录
 
-## 实验目录
+本仓库汇总本学期 12 项网络安全课堂实验，包括实验报告、网络拓扑、设备配置、测试代码和验证记录。按实验编号查阅即可。
 
-下表由 GitHub Actions 根据实际实验文件夹自动维护；新增实验或更新子目录后，会在提交到 `main` 时检查并更新目录。
+## 作业总览
+
+12 项实验均已建立资料目录，其中 9 项提供 Word 或 PDF 报告，另外 3 项提供在线实验记录。下表的进度反映技术验证情况，不代表教学平台的提交或评分状态。
 
 <!-- LAB_INDEX_START -->
-| 实验 | 主题 | 最近提交 | 详细说明 |
-|---|---|---|---|
-| Lab 01 | ACL 访问控制与包过滤 | 2026-10-19 | [查看实验](lab01-acl-filtering/README.md) |
-| Lab 02 | MAC 地址学习与端口安全 | 2026-10-19 | [查看实验](lab02-mac-security/README.md) |
-| Lab 03 | MAC 泛洪与二层端口防御 | 2026-11-22 | [查看实验](lab03-mac-flooding/README.md) |
-| Lab 04 | 多出口网关冗余与 VRRP 故障切换 | 2026-11-22 | [查看实验](lab04-multi-exit-vrrp/README.md) |
-| Lab 05 | IPv6 邻居发现协议（NDP） | 2026-11-22 | [查看实验](lab05-ipv6-nd/README.md) |
-| Lab 06 | IPv6 无状态地址自动配置（SLAAC） | 2026-11-22 | [查看实验](lab06-ipv6-slaac/README.md) |
-| Lab 07 | 基于路由器的 IPsec VPN | 2026-11-30 | [查看实验](lab07-ipsec-vpn/README.md) |
-| Lab 08 | Lab 08：策略路由 | 2026-12-06 | [查看实验](lab08-policy-based-routing/README.md) |
-| Lab 09 | Lab 09：ASA 防火墙的路由配置 | 2026-12-24 | [查看实验](lab09-asa-routing/README.md) |
-| Lab 10 | Lab 10：ASA 防火墙的 NAT 和 ACL 配置 | 2026-12-24 | [查看实验](lab10-asa-nat-acl/README.md) |
-| Lab 11 | Lab 11：ASA 防火墙的基本配置 | 2026-12-24 | [查看实验](lab11-asa-basic-configuration/README.md) |
-| Lab 12 | Lab 12：基于 ASA 防火墙的 IPsec VPN 配置 | 2026-12-24 | [查看实验](lab12-asa-ipsec-vpn/README.md) |
-
-## 最新实验：Lab 12 — 基于 ASA 防火墙的 IPsec VPN 配置
-
-查看 [Lab 12 实验记录](lab12-asa-ipsec-vpn/README.md)。
+| 实验 | 主题 | 报告 / 小结 | 实验材料 | 验证进度 |
+|---|---|---|---|---|
+| 01 | [ACL 访问控制与包过滤](lab01-acl-filtering/README.md) | [Word](lab01-acl-filtering/report/Lab2_ACL_Report.docx) | [代码/配置](lab01-acl-filtering/configs/) · [记录](lab01-acl-filtering/docs/verification.md) | 三项过滤规则已验证；HTTP/FTP 使用端口探测 |
+| 02 | [MAC 地址学习与端口安全](lab02-mac-security/README.md) | [Word](lab02-mac-security/report/297高小雅_课堂实验二重制版.docx) | [代码/配置](lab02-mac-security/configs/) · [记录](lab02-mac-security/results/observations.csv) | MAC 学习、源地址过滤及防护对照 |
+| 03 | [MAC 泛洪与二层端口防御](lab03-mac-flooding/README.md) | [Word](lab03-mac-flooding/docs/Lab03_MAC_Flooding_Report.docx) | [代码/配置](lab03-mac-flooding/configs/) · [记录](lab03-mac-flooding/docs/observations.txt) | 多源学习与防护通过；未验证 CAM 耗尽 |
+| 04 | [多出口网关冗余与 VRRP](lab04-multi-exit-vrrp/README.md) | [在线记录](lab04-multi-exit-vrrp/docs/verification.md) | [代码/配置](lab04-multi-exit-vrrp/scripts/) · [记录](lab04-multi-exit-vrrp/docs/verification.md) | Linux VRRP 切换与恢复；未测精确收敛时间 |
+| 05 | [IPv6 邻居发现协议（NDP）](lab05-ipv6-nd/README.md) | [在线记录](lab05-ipv6-nd/docs/report-public.md) | [代码/配置](lab05-ipv6-nd/gns3/scripts/) · [记录](lab05-ipv6-nd/docs/verification-2026-11-08.md) | NDP、Trunk、DAD 等；部分原厂转发及安全测试未通过或未确认 |
+| 06 | [IPv6 无状态地址自动配置（SLAAC）](lab06-ipv6-slaac/README.md) | [在线记录](lab06-ipv6-slaac/docs/final-handoff-2026-11-22.md) | [代码/配置](lab06-ipv6-slaac/scripts/) · [记录](lab06-ipv6-slaac/docs/verification.md) | SLAAC、RS/RA 已验证；Windows 接收与优先级存在差异 |
+| 07 | [基于路由器的 IPsec VPN](lab07-ipsec-vpn/README.md) | [PDF](lab07-ipsec-vpn/report/Lab07_IPsec_VPN_report_public.pdf) | [代码/配置](lab07-ipsec-vpn/configs/) · [记录](lab07-ipsec-vpn/docs/acceptance_matrix.csv) | Packet Tracer 隧道与 SA 已验证；部分测试缺失 |
+| 08 | [策略路由（PBR）](lab08-policy-based-routing/README.md) | [Word](lab08-policy-based-routing/report/Lab08_policy_routing_public.docx) | [代码/配置](lab08-policy-based-routing/configs/) · [记录](lab08-policy-based-routing/docs/final-acceptance.md) | 分流与故障切换复测；保留原回程失败记录 |
+| 09 | [ASA 防火墙的路由配置](lab09-asa-routing/README.md) | [Word](lab09-asa-routing/report/297高小雅_课堂实验09报告.docx) | [代码/配置](lab09-asa-routing/configs/chr/) · [记录](lab09-asa-routing/docs/final-acceptance.csv) | CHR 等效验证 7/7；原厂未实测 |
+| 10 | [ASA 防火墙的 NAT 和 ACL 配置](lab10-asa-nat-acl/README.md) | [Word](lab10-asa-nat-acl/report/297高小雅_课堂实验10报告.docx) | [代码/配置](lab10-asa-nat-acl/configs/chr/) · [记录](lab10-asa-nat-acl/docs/final-acceptance.csv) | CHR 等效验证 8/8；TCP/UDP 端口复用未独立验证 |
+| 11 | [ASA 防火墙的基本配置](lab11-asa-basic-configuration/README.md) | [Word](lab11-asa-basic-configuration/report/297高小雅_课堂实验11报告.docx) | [代码/配置](lab11-asa-basic-configuration/configs/chr/) · [记录](lab11-asa-basic-configuration/docs/final-acceptance.csv) | CHR 等效验证 7/7；原厂未实测 |
+| 12 | [基于 ASA 防火墙的 IPsec VPN](lab12-asa-ipsec-vpn/README.md) | [Word](lab12-asa-ipsec-vpn/report/297高小雅_课堂实验12报告.docx) | [代码/配置](lab12-asa-ipsec-vpn/configs/chr/) · [记录](lab12-asa-ipsec-vpn/evidence/results.md) | CHR VPN 与 ESP 已验证；浏览器登录、互联网及 DNS 未验证 |
 <!-- LAB_INDEX_END -->
 
-## 仓库组织方式
+## 课程内容
 
-实验目录通常使用以下结构，具体以各实验的 README 为准：
+| 阶段 | 实验 | 学习内容 |
+|---|---|---|
+| 二层网络与访问控制 | 01–03 | ACL、MAC 地址表、端口安全、二层防护 |
+| 网络冗余与 IPv6 | 04–06 | VRRP、邻居发现、SLAAC、路由器通告 |
+| 路由与安全隧道 | 07–08 | IPsec、策略路由、出口选择 |
+| 防火墙 | 09–12 | 静态与动态路由、NAT、ACL、管理访问、站点间 VPN |
 
-| 目录 | 内容 |
-|---|---|
-| `configs/` | 设备配置、接口与地址规划 |
-| `scripts/` | GNS3 自动化、网络验证和隔离实验程序 |
-| `docs/` | 实验步骤、数据分析、排障和阶段记录 |
-| `evidence/`、`results/` | 已公开且适合共享的输出摘要、测试数据或截图 |
-| `report/` | 如有公开版本，保存实验报告 |
+## 实验环境与资料说明
 
-大体积系统镜像、凭据、虚拟磁盘以及仅用于本地核验的抓包不随仓库发布。仓库中的技术结论按各实验实际平台和验证结果描述，不将 Linux 对照实验直接当作华为设备实测。
+主要使用 GNS3、RouterOS CHR、VPCS、WSL2 Ubuntu、Cisco Packet Tracer 和 Linux Network Namespace。部分实验因原厂虚拟设备限制采用等效平台；具体差异、未通过或未验证的项目见各实验记录。
 
-## 克隆、更新与同步
+各目录保留原有文件组织：`configs/` 为配置，`scripts/` 为脚本，`docs/` 为实验记录，`evidence/` 或 `results/` 为验证材料，`report/` 为报告，`project/` 或 `topology/` 为工程及拓扑。并非每个实验都包含全部目录。
 
-在 WSL / Linux 终端执行：
+设备镜像、私密凭据及教师内部课件不随仓库发布。网络干扰类测试仅用于授权的隔离实验网络。
 
-```bash
-git clone https://github.com/entropy1121/network-security-labs.git
-cd network-security-labs
-git pull --ff-only origin main
-```
-
-本仓库提供 [安全同步脚本](scripts/sync-repo.sh) 与 [同步使用说明](docs/github-sync.md)：只同步已明确暂存、提交的文件，不会自动把本地抓包、个人文件或未知新文件上传到公开仓库。
-
-**自动更新机制：** 提交到 `main` 后，[GitHub Actions](.github/workflows/update-readme.yml) 会运行 [目录生成脚本](scripts/update_readme.py)。实验表格和「最新实验」由同一份目录清单生成，「最新实验」取已纳入仓库的最大实验编号。
-
-## 使用范围
-
-网络干扰、伪造 RA 和 MAC 测试仅限授权的隔离实验拓扑，不应在校园网、公共网络或日常使用的宿主网络中直接执行。
+[仓库同步说明](docs/github-sync.md)
