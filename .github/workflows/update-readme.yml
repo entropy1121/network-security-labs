@@ -8,6 +8,7 @@ on:
       - 'lab*/**'
       - 'README.md'
       - 'scripts/update_readme.py'
+      - 'scripts/publish_submission_reports.py'
       - '.github/workflows/update-readme.yml'
   workflow_dispatch:
 
@@ -34,17 +35,23 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 安装 Word 报告处理依赖
+        run: python -m pip install --quiet python-docx
+
       - name: 更新实验索引
         run: python3 scripts/update_readme.py
 
-      - name: 提交索引变化
+      - name: 修订实验09、10正式 Word 报告
+        run: python3 scripts/publish_submission_reports.py
+
+      - name: 提交索引与报告变化
         run: |
-          if git diff --quiet -- README.md; then
-            echo "README 实验目录没有变化"
+          if git diff --quiet -- README.md lab09-asa-routing/report/297高小雅_课堂实验09报告.docx lab10-asa-nat-acl/report/297高小雅_课堂实验10报告.docx; then
+            echo "README 与正式 Word 报告均没有变化"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md
-          git commit -m 'docs: 自动更新实验目录'
+          git add README.md lab09-asa-routing/report/297高小雅_课堂实验09报告.docx lab10-asa-nat-acl/report/297高小雅_课堂实验10报告.docx
+          git commit -m 'docs: update formal Lab09 and Lab10 Word reports'
           git push origin HEAD:main
