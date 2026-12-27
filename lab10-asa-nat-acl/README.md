@@ -29,6 +29,7 @@
 - [最终验收矩阵](docs/final-acceptance.csv)
 - [等效实测记录](evidence/chr-phase2-results.csv)
 - [实验记录图](evidence/report-figures/)
+- [公开证据索引与原始文件范围](evidence/README.md)
 - [CHR 验收说明](docs/chr-acceptance.md)
 
 实验记录图取自保存的实测输出，非实时控制台截图。
