@@ -30,6 +30,7 @@
 - 分阶段配置：[configs/chr](../lab09-asa-routing/configs/chr/)
 - GNS3 工程：[CXY-Lab09-CHR-Routing.gns3](../lab09-asa-routing/project/CXY-Lab09-CHR-Routing.gns3)
 - 记录图：[report-figures](../lab09-asa-routing/evidence/report-figures/)
+- 公开/本机证据边界：[evidence/README.md](../lab09-asa-routing/evidence/README.md)
 
 **关键结果与边界：** CHR 等效平台的 7 项验收均有记录；ASA/IOL 原厂设备没有运行。CHR 实测 RIP 默认通告度量为 1，教师 ASA 示例为 5；OSPF 环回实测前缀为 /24，示例为 /32。以上差异应保留，不得把 CHR 输出表述为 ASA 原生验收。
 
@@ -44,6 +45,7 @@
 - 分阶段配置：[configs/chr](../lab10-asa-nat-acl/configs/chr/)
 - GNS3 工程：[CXY-Lab10-CHR-NAT-ACL.gns3](../lab10-asa-nat-acl/project/CXY-Lab10-CHR-NAT-ACL.gns3)
 - 记录图：[report-figures](../lab10-asa-nat-acl/evidence/report-figures/)
+- 公开/本机证据边界：[evidence/README.md](../lab10-asa-nat-acl/evidence/README.md)
 
 **关键结果与边界：** CHR 等效平台的 8 项验收均有记录；ASA/IOL 原厂设备没有运行。Identity NAT 对象为 PC2（192.168.1.110）。PAT 的共享地址证据来自 ICMP 测试，不能据此声称已独立验证 TCP/UDP 端口复用。外部目标是隔离仿真网络中的节点，不是真实互联网。
 
