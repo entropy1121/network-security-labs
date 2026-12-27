@@ -8,7 +8,7 @@
 
 ## 课堂实验 3：MAC 泛洪与二层端口防御
 
-- 纸质报告：[Lab03_MAC_Flooding_Report.docx](../lab03-mac-flooding/docs/Lab03_MAC_Flooding_Report.docx)
+- GitHub Word 档案：[Lab03_MAC_Flooding_Report.docx](../lab03-mac-flooding/docs/Lab03_MAC_Flooding_Report.docx)
 - 建议上传文件名：297高小雅_课堂实验3【首交】.docx
 - 实验入口：[README](../lab03-mac-flooding/README.md)
 - 完整过程：[实验报告与分析](../lab03-mac-flooding/docs/report.md)
@@ -21,7 +21,7 @@
 
 ## 课堂实验 9：ASA 防火墙的路由配置
 
-- 纸质报告：[297高小雅_课堂实验09报告.docx](../lab09-asa-routing/report/297高小雅_课堂实验09报告.docx)
+- GitHub Word 档案：[297高小雅_课堂实验09报告.docx](../lab09-asa-routing/report/297高小雅_课堂实验09报告.docx)
 - 建议上传文件名：297高小雅_课堂实验09【首交】.docx
 - 实验入口：[README](../lab09-asa-routing/README.md)
 - 验收矩阵：[final-acceptance.csv](../lab09-asa-routing/docs/final-acceptance.csv)
@@ -35,7 +35,7 @@
 
 ## 课堂实验 10：ASA 防火墙的 NAT 和 ACL 配置
 
-- 纸质报告：[297高小雅_课堂实验10报告.docx](../lab10-asa-nat-acl/report/297高小雅_课堂实验10报告.docx)
+- GitHub Word 档案：[297高小雅_课堂实验10报告.docx](../lab10-asa-nat-acl/report/297高小雅_课堂实验10报告.docx)
 - 建议上传文件名：297高小雅_课堂实验10【首交】.docx
 - 实验入口：[README](../lab10-asa-nat-acl/README.md)
 - 验收矩阵：[final-acceptance.csv](../lab10-asa-nat-acl/docs/final-acceptance.csv)
